@@ -1,0 +1,128 @@
+import { useEffect, useState } from "react";
+import { Explain } from "./components/Explain";
+import { Schematic } from "./components/Schematic";
+import { V } from "./components/Value";
+import { Warnings } from "./components/Warnings";
+import { mode } from "./engine/client";
+import { useApp } from "./store";
+import { BoqTab } from "./tabs/BoqTab";
+import { BrandTab, ProjectTab } from "./tabs/BrandTab";
+import { CalcsTab } from "./tabs/CalcsTab";
+import { LoadsTab } from "./tabs/LoadsTab";
+import { PlantTab } from "./tabs/PlantTab";
+import { money } from "./units";
+
+const TABS = [
+  ["brand", "Brand"], ["project", "Project"], ["loads", "Loads"], ["plant", "Plant"], ["calcs", "Calculations"],
+  ["sim", "Simulation"], ["controls", "Controls"], ["drawings", "Drawings"], ["notes", "Calc Notes"], ["boq", "BOQ"],
+] as const;
+const LATER: Record<string, string> = { sim: "Phase 3", notes: "Phase 3", drawings: "Phase 4", controls: "Phase 5" };
+
+export default function App() {
+  const { state, busy, error, ms, expert, setExpert, update, load, loadSample, info } = useApp();
+  const [tab, setTab] = useState<string>("plant");
+  const [dark, setDark] = useState(() => window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+  useEffect(() => { document.documentElement.dataset.theme = dark ? "dark" : "light"; }, [dark]);
+
+  if (!state) {
+    return (
+      <div className="splash">
+        <h1>ChillerDesign</h1>
+        <p>{error ? `Could not start the engine: ${error}` : mode === "browser"
+          ? "Starting the calculation engine in your browser (first load takes a few seconds)…" : "Connecting to the engine…"}</p>
+      </div>
+    );
+  }
+  const d = state.results.data;
+  const u = state.model.project.units;
+  return (
+    <div className="app">
+      <header className="top">
+        <div className="brand-mark"><b>ChillerDesign</b> <span className="muted small">v{info?.version} · Phase 2 MVP</span></div>
+        <input type="text" className="proj-name" defaultValue={state.model.meta.name} key={state.model.meta.name}
+          onBlur={(e) => e.target.value !== state.model.meta.name && update("meta.name", e.target.value)} aria-label="Project name" />
+        <div className="top-tools">
+          <select value="" onChange={(e) => {
+            const v = e.target.value;
+            if (v === "new") load(null); else if (v) loadSample(v);
+          }} aria-label="Open project">
+            <option value="">Open…</option>
+            <option value="new">New project</option>
+            <option value="office">Sample: office</option>
+            <option value="hospital">Sample: hospital</option>
+            <option value="data_center">Sample: data centre</option>
+          </select>
+          <button className="small" onClick={() => {
+            const blob = new Blob([JSON.stringify(state.model, null, 1)], { type: "application/json" });
+            const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${state.model.meta.name}.chiller.json`; a.click();
+          }}>Save file</button>
+          <label className="small file-btn">Open file<input type="file" accept=".json" hidden onChange={async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            e.target.value = "";
+            try {
+              const m = JSON.parse(await f.text());
+              if (m.manifest && m.chillers) { alert("This is an equipment catalog. Import it in the Brand tab."); return; }
+              if (!m.plant && !m.meta) { alert("This file is not a ChillerDesign project."); return; }
+              load(m);
+            } catch { alert("Could not read this file as JSON."); }
+          }} /></label>
+          <span className="seg small">
+            <button className={u.system === "SI" ? "on" : ""} onClick={() => update("project.units.system", "SI")}>SI</button>
+            <button className={u.system === "IP" ? "on" : ""} onClick={() => update("project.units.system", "IP")}>IP</button>
+          </span>
+          <span className="seg small">
+            <button className={u.capacity === "TR" ? "on" : ""} onClick={() => update("project.units.capacity", "TR")}>TR</button>
+            <button className={u.capacity === "kW" ? "on" : ""} onClick={() => update("project.units.capacity", "kW")}>kW</button>
+          </span>
+          <span className="seg small">
+            <button className={!expert ? "on" : ""} onClick={() => setExpert(false)}>Quick</button>
+            <button className={expert ? "on" : ""} onClick={() => setExpert(true)}>Expert</button>
+          </span>
+          <button className="small icon" onClick={() => setDark(!dark)} aria-label="Toggle dark mode">{dark ? "☀" : "☾"}</button>
+        </div>
+      </header>
+
+      <div className="kpis">
+        <div className="kpi"><span>Design load</span><V k="loads.peak_kw" /></div>
+        <div className="kpi"><span>Chillers</span><b>{d.chillers.n_duty}{d.chillers.n_total > d.chillers.n_duty ? " + 1" : ""} × </b><V k="chillers.selection" /></div>
+        <div className="kpi"><span>Plant efficiency</span><V k="energy.plant_kw_per_tr" /></div>
+        <div className="kpi"><span>Annual energy</span><V k="energy.annual_kwh" /></div>
+        <div className="kpi"><span>BOQ total</span><b className={busy ? "muted" : ""}>{money(d.boq.total, d.boq.currency)}</b></div>
+        <div className="kpi"><span>Lifecycle cost</span><V k="lcc.total" /></div>
+        <div className="kpi live"><span>{busy ? "Recalculating…" : "Live"}</span>
+          <span className="muted small">{state.recomputed.length ? `${state.recomputed.length} nodes · ${Math.round(ms)} ms` : `${mode} engine`}</span></div>
+      </div>
+      {error && <div className="note error">{error}</div>}
+
+      <main className="main">
+        <section className="panel">
+          <nav className="tabs" role="tablist">
+            {TABS.map(([id, label]) => (
+              <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}>
+                {label}{LATER[id] && <span className="soon">{LATER[id]}</span>}
+              </button>
+            ))}
+          </nav>
+          <div className="tab-body">
+            {tab === "brand" && <BrandTab />}
+            {tab === "project" && <ProjectTab />}
+            {tab === "loads" && <LoadsTab />}
+            {tab === "plant" && <PlantTab />}
+            {tab === "calcs" && <CalcsTab />}
+            {tab === "boq" && <BoqTab />}
+            {LATER[tab] && (
+              <div className="card"><h3>{TABS.find((t) => t[0] === tab)?.[1]}</h3>
+                <p>This tab arrives in {LATER[tab]}. It will read the same live model, so nothing will be typed in twice.</p></div>
+            )}
+          </div>
+        </section>
+        <section className="stage">
+          <Schematic />
+          <Warnings />
+        </section>
+      </main>
+      <Explain />
+    </div>
+  );
+}

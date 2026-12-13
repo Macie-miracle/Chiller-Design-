@@ -1,0 +1,729 @@
+{
+ "currency": "USD",
+ "region": "generic",
+ "source": "PLACEHOLDER",
+ "note": "Placeholder rates so the BOQ has numbers. They are not market prices. Replace them with your own rate list.",
+ "items": {
+  "chiller_water_centrifugal_per_tr": {
+   "unit": "TR",
+   "supply": 330,
+   "install": 40
+  },
+  "chiller_water_screw_per_tr": {
+   "unit": "TR",
+   "supply": 300,
+   "install": 40
+  },
+  "chiller_air_screw_per_tr": {
+   "unit": "TR",
+   "supply": 380,
+   "install": 35
+  },
+  "pump_per_motor_kw": {
+   "unit": "kW",
+   "supply": 420,
+   "install": 120
+  },
+  "pump_base_each": {
+   "unit": "no",
+   "supply": 1800,
+   "install": 600
+  },
+  "tower_per_kw_rejected": {
+   "unit": "kW",
+   "supply": 22,
+   "install": 6
+  },
+  "pipe_steel_sch40_per_m": {
+   "unit": "m",
+   "by_dn": {
+    "25": {
+     "supply": 18,
+     "install": 14
+    },
+    "32": {
+     "supply": 22,
+     "install": 18
+    },
+    "40": {
+     "supply": 26,
+     "install": 21
+    },
+    "50": {
+     "supply": 32,
+     "install": 26
+    },
+    "65": {
+     "supply": 42,
+     "install": 34
+    },
+    "80": {
+     "supply": 52,
+     "install": 42
+    },
+    "100": {
+     "supply": 70,
+     "install": 56
+    },
+    "125": {
+     "supply": 92,
+     "install": 74
+    },
+    "150": {
+     "supply": 115,
+     "install": 92
+    },
+    "200": {
+     "supply": 170,
+     "install": 136
+    },
+    "250": {
+     "supply": 240,
+     "install": 192
+    },
+    "300": {
+     "supply": 310,
+     "install": 248
+    },
+    "350": {
+     "supply": 370,
+     "install": 296
+    },
+    "400": {
+     "supply": 450,
+     "install": 360
+    },
+    "450": {
+     "supply": 540,
+     "install": 432
+    },
+    "500": {
+     "supply": 630,
+     "install": 504
+    },
+    "600": {
+     "supply": 820,
+     "install": 656
+    }
+   }
+  },
+  "elbow_90_each": {
+   "unit": "no",
+   "by_dn": {
+    "25": {
+     "supply": 16,
+     "install": 11
+    },
+    "32": {
+     "supply": 20,
+     "install": 13
+    },
+    "40": {
+     "supply": 23,
+     "install": 16
+    },
+    "50": {
+     "supply": 29,
+     "install": 19
+    },
+    "65": {
+     "supply": 38,
+     "install": 25
+    },
+    "80": {
+     "supply": 47,
+     "install": 31
+    },
+    "100": {
+     "supply": 63,
+     "install": 42
+    },
+    "125": {
+     "supply": 83,
+     "install": 55
+    },
+    "150": {
+     "supply": 104,
+     "install": 69
+    },
+    "200": {
+     "supply": 153,
+     "install": 102
+    },
+    "250": {
+     "supply": 216,
+     "install": 144
+    },
+    "300": {
+     "supply": 279,
+     "install": 186
+    },
+    "350": {
+     "supply": 333,
+     "install": 222
+    },
+    "400": {
+     "supply": 405,
+     "install": 270
+    },
+    "450": {
+     "supply": 486,
+     "install": 324
+    },
+    "500": {
+     "supply": 567,
+     "install": 378
+    },
+    "600": {
+     "supply": 738,
+     "install": 492
+    }
+   }
+  },
+  "tee_each": {
+   "unit": "no",
+   "by_dn": {
+    "25": {
+     "supply": 23,
+     "install": 14
+    },
+    "32": {
+     "supply": 29,
+     "install": 18
+    },
+    "40": {
+     "supply": 34,
+     "install": 21
+    },
+    "50": {
+     "supply": 42,
+     "install": 26
+    },
+    "65": {
+     "supply": 55,
+     "install": 34
+    },
+    "80": {
+     "supply": 68,
+     "install": 42
+    },
+    "100": {
+     "supply": 91,
+     "install": 56
+    },
+    "125": {
+     "supply": 120,
+     "install": 74
+    },
+    "150": {
+     "supply": 150,
+     "install": 92
+    },
+    "200": {
+     "supply": 221,
+     "install": 136
+    },
+    "250": {
+     "supply": 312,
+     "install": 192
+    },
+    "300": {
+     "supply": 403,
+     "install": 248
+    },
+    "350": {
+     "supply": 481,
+     "install": 296
+    },
+    "400": {
+     "supply": 585,
+     "install": 360
+    },
+    "450": {
+     "supply": 702,
+     "install": 432
+    },
+    "500": {
+     "supply": 819,
+     "install": 504
+    },
+    "600": {
+     "supply": 1066,
+     "install": 656
+    }
+   }
+  },
+  "butterfly_valve_each": {
+   "unit": "no",
+   "by_dn": {
+    "25": {
+     "supply": 72,
+     "install": 18
+    },
+    "32": {
+     "supply": 88,
+     "install": 22
+    },
+    "40": {
+     "supply": 104,
+     "install": 26
+    },
+    "50": {
+     "supply": 128,
+     "install": 32
+    },
+    "65": {
+     "supply": 168,
+     "install": 42
+    },
+    "80": {
+     "supply": 208,
+     "install": 52
+    },
+    "100": {
+     "supply": 280,
+     "install": 70
+    },
+    "125": {
+     "supply": 368,
+     "install": 92
+    },
+    "150": {
+     "supply": 460,
+     "install": 115
+    },
+    "200": {
+     "supply": 680,
+     "install": 170
+    },
+    "250": {
+     "supply": 960,
+     "install": 240
+    },
+    "300": {
+     "supply": 1240,
+     "install": 310
+    },
+    "350": {
+     "supply": 1480,
+     "install": 370
+    },
+    "400": {
+     "supply": 1800,
+     "install": 450
+    },
+    "450": {
+     "supply": 2160,
+     "install": 540
+    },
+    "500": {
+     "supply": 2520,
+     "install": 630
+    },
+    "600": {
+     "supply": 3280,
+     "install": 820
+    }
+   }
+  },
+  "check_valve_each": {
+   "unit": "no",
+   "by_dn": {
+    "25": {
+     "supply": 90,
+     "install": 18
+    },
+    "32": {
+     "supply": 110,
+     "install": 22
+    },
+    "40": {
+     "supply": 130,
+     "install": 26
+    },
+    "50": {
+     "supply": 160,
+     "install": 32
+    },
+    "65": {
+     "supply": 210,
+     "install": 42
+    },
+    "80": {
+     "supply": 260,
+     "install": 52
+    },
+    "100": {
+     "supply": 350,
+     "install": 70
+    },
+    "125": {
+     "supply": 460,
+     "install": 92
+    },
+    "150": {
+     "supply": 575,
+     "install": 115
+    },
+    "200": {
+     "supply": 850,
+     "install": 170
+    },
+    "250": {
+     "supply": 1200,
+     "install": 240
+    },
+    "300": {
+     "supply": 1550,
+     "install": 310
+    },
+    "350": {
+     "supply": 1850,
+     "install": 370
+    },
+    "400": {
+     "supply": 2250,
+     "install": 450
+    },
+    "450": {
+     "supply": 2700,
+     "install": 540
+    },
+    "500": {
+     "supply": 3150,
+     "install": 630
+    },
+    "600": {
+     "supply": 4100,
+     "install": 820
+    }
+   }
+  },
+  "strainer_each": {
+   "unit": "no",
+   "by_dn": {
+    "25": {
+     "supply": 81,
+     "install": 18
+    },
+    "32": {
+     "supply": 99,
+     "install": 22
+    },
+    "40": {
+     "supply": 117,
+     "install": 26
+    },
+    "50": {
+     "supply": 144,
+     "install": 32
+    },
+    "65": {
+     "supply": 189,
+     "install": 42
+    },
+    "80": {
+     "supply": 234,
+     "install": 52
+    },
+    "100": {
+     "supply": 315,
+     "install": 70
+    },
+    "125": {
+     "supply": 414,
+     "install": 92
+    },
+    "150": {
+     "supply": 518,
+     "install": 115
+    },
+    "200": {
+     "supply": 765,
+     "install": 170
+    },
+    "250": {
+     "supply": 1080,
+     "install": 240
+    },
+    "300": {
+     "supply": 1395,
+     "install": 310
+    },
+    "350": {
+     "supply": 1665,
+     "install": 370
+    },
+    "400": {
+     "supply": 2025,
+     "install": 450
+    },
+    "450": {
+     "supply": 2430,
+     "install": 540
+    },
+    "500": {
+     "supply": 2835,
+     "install": 630
+    },
+    "600": {
+     "supply": 3690,
+     "install": 820
+    }
+   }
+  },
+  "control_valve_each": {
+   "unit": "no",
+   "by_dn": {
+    "25": {
+     "supply": 162,
+     "install": 27
+    },
+    "32": {
+     "supply": 198,
+     "install": 33
+    },
+    "40": {
+     "supply": 234,
+     "install": 39
+    },
+    "50": {
+     "supply": 288,
+     "install": 48
+    },
+    "65": {
+     "supply": 378,
+     "install": 63
+    },
+    "80": {
+     "supply": 468,
+     "install": 78
+    },
+    "100": {
+     "supply": 630,
+     "install": 105
+    },
+    "125": {
+     "supply": 828,
+     "install": 138
+    },
+    "150": {
+     "supply": 1035,
+     "install": 172
+    },
+    "200": {
+     "supply": 1530,
+     "install": 255
+    },
+    "250": {
+     "supply": 2160,
+     "install": 360
+    },
+    "300": {
+     "supply": 2790,
+     "install": 465
+    },
+    "350": {
+     "supply": 3330,
+     "install": 555
+    },
+    "400": {
+     "supply": 4050,
+     "install": 675
+    },
+    "450": {
+     "supply": 4860,
+     "install": 810
+    },
+    "500": {
+     "supply": 5670,
+     "install": 945
+    },
+    "600": {
+     "supply": 7380,
+     "install": 1230
+    }
+   }
+  },
+  "insulation_per_m": {
+   "unit": "m",
+   "by_dn": {
+    "25": {
+     "supply": 8,
+     "install": 6
+    },
+    "32": {
+     "supply": 10,
+     "install": 8
+    },
+    "40": {
+     "supply": 12,
+     "install": 9
+    },
+    "50": {
+     "supply": 14,
+     "install": 11
+    },
+    "65": {
+     "supply": 19,
+     "install": 15
+    },
+    "80": {
+     "supply": 23,
+     "install": 18
+    },
+    "100": {
+     "supply": 32,
+     "install": 24
+    },
+    "125": {
+     "supply": 41,
+     "install": 32
+    },
+    "150": {
+     "supply": 52,
+     "install": 40
+    },
+    "200": {
+     "supply": 76,
+     "install": 59
+    },
+    "250": {
+     "supply": 108,
+     "install": 84
+    },
+    "300": {
+     "supply": 140,
+     "install": 108
+    },
+    "350": {
+     "supply": 166,
+     "install": 130
+    },
+    "400": {
+     "supply": 202,
+     "install": 158
+    },
+    "450": {
+     "supply": 243,
+     "install": 189
+    },
+    "500": {
+     "supply": 284,
+     "install": 220
+    },
+    "600": {
+     "supply": 369,
+     "install": 287
+    }
+   }
+  },
+  "pipe_support_each": {
+   "unit": "no",
+   "supply": 25,
+   "install": 20
+  },
+  "expansion_tank_per_litre": {
+   "unit": "L",
+   "supply": 2.2,
+   "install": 0.5
+  },
+  "air_separator_each": {
+   "unit": "no",
+   "by_dn": {
+    "25": {
+     "supply": 180,
+     "install": 27
+    },
+    "32": {
+     "supply": 220,
+     "install": 33
+    },
+    "40": {
+     "supply": 260,
+     "install": 39
+    },
+    "50": {
+     "supply": 320,
+     "install": 48
+    },
+    "65": {
+     "supply": 420,
+     "install": 63
+    },
+    "80": {
+     "supply": 520,
+     "install": 78
+    },
+    "100": {
+     "supply": 700,
+     "install": 105
+    },
+    "125": {
+     "supply": 920,
+     "install": 138
+    },
+    "150": {
+     "supply": 1150,
+     "install": 172
+    },
+    "200": {
+     "supply": 1700,
+     "install": 255
+    },
+    "250": {
+     "supply": 2400,
+     "install": 360
+    },
+    "300": {
+     "supply": 3100,
+     "install": 465
+    },
+    "350": {
+     "supply": 3700,
+     "install": 555
+    },
+    "400": {
+     "supply": 4500,
+     "install": 675
+    },
+    "450": {
+     "supply": 5400,
+     "install": 810
+    },
+    "500": {
+     "supply": 6300,
+     "install": 945
+    },
+    "600": {
+     "supply": 8200,
+     "install": 1230
+    }
+   }
+  },
+  "water_treatment_lot": {
+   "unit": "lot",
+   "supply": 6000,
+   "install": 1500
+  },
+  "bms_point": {
+   "unit": "point",
+   "supply": 110,
+   "install": 90
+  },
+  "bms_controller_each": {
+   "unit": "no",
+   "supply": 2500,
+   "install": 800
+  },
+  "electrical_per_kw_connected": {
+   "unit": "kW",
+   "supply": 45,
+   "install": 25
+  },
+  "testing_commissioning_pct": {
+   "unit": "%",
+   "value": 2.5
+  }
+ }
+}

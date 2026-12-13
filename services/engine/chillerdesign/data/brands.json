@@ -1,0 +1,71 @@
+{
+ "equipment": [
+  {
+   "id": "generic",
+   "name": "Brand-neutral (generic)",
+   "data_loaded": true
+  },
+  {
+   "id": "carrier",
+   "name": "Carrier",
+   "data_loaded": false
+  },
+  {
+   "id": "trane",
+   "name": "Trane",
+   "data_loaded": false
+  },
+  {
+   "id": "daikin",
+   "name": "Daikin",
+   "data_loaded": false
+  },
+  {
+   "id": "york",
+   "name": "YORK",
+   "data_loaded": false
+  },
+  {
+   "id": "lg",
+   "name": "LG",
+   "data_loaded": false
+  },
+  {
+   "id": "armstrong",
+   "name": "Armstrong (pumps)",
+   "data_loaded": false
+  }
+ ],
+ "bms": [
+  {
+   "id": "generic_bacnet",
+   "name": "Generic BACnet",
+   "data_loaded": true
+  },
+  {
+   "id": "jci",
+   "name": "Johnson Controls",
+   "data_loaded": false
+  },
+  {
+   "id": "siemens",
+   "name": "Siemens",
+   "data_loaded": false
+  },
+  {
+   "id": "honeywell",
+   "name": "Honeywell",
+   "data_loaded": false
+  },
+  {
+   "id": "schneider",
+   "name": "Schneider Electric",
+   "data_loaded": false
+  },
+  {
+   "id": "trane_bms",
+   "name": "Trane",
+   "data_loaded": false
+  }
+ ]
+}
