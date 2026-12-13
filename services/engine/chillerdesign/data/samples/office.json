@@ -1,0 +1,1 @@
+{"meta": {"name": "Sample: Office tower, Phnom Penh", "client": "Sample", "notes": "Sample project with generic data."}, "loads": {"mode": "quick", "building_type": "office", "area_m2": 24000}, "plant": {"cooling": "water", "compressor": "centrifugal", "topology": "variable_primary", "n_duty": 3, "redundancy": "N+1"}, "piping": {"index_run_m": 180, "static_height_m": 90}}

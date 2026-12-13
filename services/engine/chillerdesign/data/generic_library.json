@@ -1,0 +1,1119 @@
+{
+ "manifest": {
+  "brand": "generic",
+  "package_version": "0.2.0",
+  "units": "SI",
+  "source_type": "GENERIC_SAMPLE",
+  "source_reference": "ChillerDesign generic sample library",
+  "issue_date": "2026-12-13",
+  "note": "Illustrative generic data for concept design only. Not any manufacturer's product. Replace with imported catalog or AHRI certified data."
+ },
+ "chillers": [
+  {
+   "model_id": "GEN-WC-CEN-250",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 250,
+   "nominal_kw": 879.2,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 3.8,
+    "W": 1.6,
+    "H": 2.1
+   },
+   "operating_weight_kg": 4250,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-300",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 300,
+   "nominal_kw": 1055.1,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.0,
+    "W": 1.7,
+    "H": 2.1
+   },
+   "operating_weight_kg": 4800,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-350",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 350,
+   "nominal_kw": 1230.9,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.2,
+    "W": 1.8,
+    "H": 2.2
+   },
+   "operating_weight_kg": 5350,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-400",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 400,
+   "nominal_kw": 1406.7,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.4,
+    "W": 1.8,
+    "H": 2.2
+   },
+   "operating_weight_kg": 5900,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-450",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 450,
+   "nominal_kw": 1582.6,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.6,
+    "W": 1.8,
+    "H": 2.3
+   },
+   "operating_weight_kg": 6450,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-500",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 500,
+   "nominal_kw": 1758.4,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.8,
+    "W": 1.9,
+    "H": 2.3
+   },
+   "operating_weight_kg": 7000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-550",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 550,
+   "nominal_kw": 1934.3,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 5.0,
+    "W": 1.9,
+    "H": 2.4
+   },
+   "operating_weight_kg": 7550,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-650",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 650,
+   "nominal_kw": 2286.0,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 5.4,
+    "W": 2.0,
+    "H": 2.4
+   },
+   "operating_weight_kg": 8650,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-750",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 750,
+   "nominal_kw": 2637.6,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 5.8,
+    "W": 2.1,
+    "H": 2.5
+   },
+   "operating_weight_kg": 9750,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-850",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 850,
+   "nominal_kw": 2989.3,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 6.2,
+    "W": 2.2,
+    "H": 2.6
+   },
+   "operating_weight_kg": 10850,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-1000",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 1000,
+   "nominal_kw": 3516.9,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 6.8,
+    "W": 2.4,
+    "H": 2.7
+   },
+   "operating_weight_kg": 12500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-1200",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 1200,
+   "nominal_kw": 4220.2,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 7.6,
+    "W": 2.6,
+    "H": 2.9
+   },
+   "operating_weight_kg": 14700,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-CEN-1500",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 1500,
+   "nominal_kw": 5275.3,
+   "part_load_kw_per_tr": {
+    "100": 0.56,
+    "75": 0.48,
+    "50": 0.42,
+    "25": 0.5
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 15,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 8.8,
+    "W": 2.9,
+    "H": 3.1
+   },
+   "operating_weight_kg": 18000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-80",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 80,
+   "nominal_kw": 281.3,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 3.1,
+    "W": 1.5,
+    "H": 2.0
+   },
+   "operating_weight_kg": 2380,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-100",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 100,
+   "nominal_kw": 351.7,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 3.2,
+    "W": 1.5,
+    "H": 2.0
+   },
+   "operating_weight_kg": 2600,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-125",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 125,
+   "nominal_kw": 439.6,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 3.3,
+    "W": 1.5,
+    "H": 2.0
+   },
+   "operating_weight_kg": 2875,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-150",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 150,
+   "nominal_kw": 527.5,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 3.4,
+    "W": 1.5,
+    "H": 2.0
+   },
+   "operating_weight_kg": 3150,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-175",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 175,
+   "nominal_kw": 615.4,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 3.5,
+    "W": 1.6,
+    "H": 2.0
+   },
+   "operating_weight_kg": 3425,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-200",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 200,
+   "nominal_kw": 703.4,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 3.6,
+    "W": 1.6,
+    "H": 2.1
+   },
+   "operating_weight_kg": 3700,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-250",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 250,
+   "nominal_kw": 879.2,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 3.8,
+    "W": 1.6,
+    "H": 2.1
+   },
+   "operating_weight_kg": 4250,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-300",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 300,
+   "nominal_kw": 1055.1,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.0,
+    "W": 1.7,
+    "H": 2.1
+   },
+   "operating_weight_kg": 4800,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-350",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 350,
+   "nominal_kw": 1230.9,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.2,
+    "W": 1.8,
+    "H": 2.2
+   },
+   "operating_weight_kg": 5350,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-WC-SCR-400",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "water",
+   "compressor": "screw",
+   "nominal_tr": 400,
+   "nominal_kw": 1406.7,
+   "part_load_kw_per_tr": {
+    "100": 0.62,
+    "75": 0.55,
+    "50": 0.5,
+    "25": 0.56
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 55,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.4,
+    "W": 1.8,
+    "H": 2.2
+   },
+   "operating_weight_kg": 5900,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-80",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 80,
+   "nominal_kw": 281.3,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 5.0,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 3500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-100",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 100,
+   "nominal_kw": 351.7,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 5.5,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 4000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-125",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 125,
+   "nominal_kw": 439.6,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 6.1,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 4625,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-150",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 150,
+   "nominal_kw": 527.5,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 6.8,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 5250,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-175",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 175,
+   "nominal_kw": 615.4,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 7.4,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 5875,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-200",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 200,
+   "nominal_kw": 703.4,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 8.0,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 6500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-250",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 250,
+   "nominal_kw": 879.2,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 9.2,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 7750,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-300",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 300,
+   "nominal_kw": 1055.1,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 10.5,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 9000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-350",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 350,
+   "nominal_kw": 1230.9,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 11.8,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 10250,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-400",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 400,
+   "nominal_kw": 1406.7,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 13.0,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 11500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-450",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 450,
+   "nominal_kw": 1582.6,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 14.2,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 12750,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-AC-SCR-500",
+   "brand": "generic",
+   "category": "chiller",
+   "cooling": "air",
+   "compressor": "screw",
+   "nominal_tr": 500,
+   "nominal_kw": 1758.4,
+   "part_load_kw_per_tr": {
+    "100": 1.1,
+    "75": 0.96,
+    "50": 0.9,
+    "25": 1.0
+   },
+   "evap_dp_kpa": 45,
+   "cond_dp_kpa": null,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 15.5,
+    "W": 2.3,
+    "H": 2.5
+   },
+   "operating_weight_kg": 14000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "source": "GENERIC_SAMPLE"
+  }
+ ],
+ "pump": {
+  "efficiency": 0.75,
+  "motor_efficiency": 0.93,
+  "source": "GENERIC_SAMPLE",
+  "note": "Generic wire-to-water assumptions for concept selection."
+ },
+ "tower": {
+  "fan_kw_per_kw_rejected": 0.01,
+  "static_lift_m": 5.0,
+  "nozzle_head_m": 2.0,
+  "drift_pct_of_flow": 0.005,
+  "min_approach_k": 2.8,
+  "source": "GENERIC_SAMPLE"
+ },
+ "plant_room": {
+  "chiller_service_clearance_m": 1.2,
+  "source": "GENERIC_SAMPLE"
+ },
+ "coil_dp_kpa": 40,
+ "control_valve_dp_kpa": 40,
+ "source": "GENERIC_SAMPLE"
+}
