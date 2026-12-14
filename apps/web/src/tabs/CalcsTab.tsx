@@ -6,7 +6,7 @@ import { fmt } from "../units";
 const GROUPS: [string, string][] = [
   ["loads.", "Loads"], ["fluids.", "Fluid properties"], ["chillers.", "Chiller selection"], ["flows.", "Design flows"],
   ["hydraulics.", "Index circuits and pump head"], ["pumps.", "Pumps"], ["tower.", "Cooling towers"],
-  ["aux.", "Expansion tank, system volume and make-up water"], ["valves.", "Valves"], ["energy.", "Energy (screening)"],
+  ["aux.", "Expansion tank, system volume and make-up water"], ["valves.", "Valves"], ["energy.", "Annual energy (plant simulation)"],
   ["lcc.", "Lifecycle cost"],
 ];
 

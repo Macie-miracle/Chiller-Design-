@@ -126,11 +126,12 @@ def solve_chw(model: dict, data: dict, *, valves: dict | None = None, load_frac:
     for k, a in enumerate(ids, start=1):
         q = res["flows"][f"B-{a}"]
         avail = res["pressures"].get(f"J-S{k}", 0) - res["pressures"].get(f"J-R{k}", 0)
-        coils.append({"id": a, "flow_m3s": q, "required_m3s": req[a], "valve_position": pos[a],
+        closed = bool(valves and a in valves and valves[a] <= 1e-4)
+        coils.append({"id": a, "flow_m3s": q, "required_m3s": req[a], "valve_position": pos[a], "closed": closed,
                       "available_dp_pa": avail, "coil_dp_pa": dps.get(f"{a}.coil", 0),
                       "valve_dp_pa": dps.get(f"CV-{a}", 0),
                       "ratio": q / req[a] if req[a] > 1e-9 else None,
-                      "insufficient": req[a] > 1e-9 and q < 0.95 * req[a]})
+                      "insufficient": not closed and req[a] > 1e-9 and q < 0.95 * req[a]})
     # most demanding circuit: lowest available DP relative to what the branch needs at design flow
     need = {}
     dpd = design_dp(model)
@@ -138,7 +139,8 @@ def solve_chw(model: dict, data: dict, *, valves: dict | None = None, load_frac:
         key = c["id"].replace("-", "")
         need[c["id"]] = dpd["coil"] + dpd["valve"] + data["pipes"][f"P-{key}-S"]["dp_total"] + \
             data["pipes"][f"P-{key}-R"]["dp_total"]
-    worst = min(coils, key=lambda c: c["available_dp_pa"] / need[c["id"]]) if coils else None
+    open_coils = [c for c in coils if not c["closed"]] or coils
+    worst = min(open_coils, key=lambda c: c["available_dp_pa"] / need[c["id"]]) if coils else None
     branches = []
     for b in net.branches:
         q = res["flows"][b.id]

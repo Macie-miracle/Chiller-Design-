@@ -14,6 +14,8 @@
 | Make-up water | M = E + D + B; E = Q_rej/h_fg; B = E/(CoC − 1) − D | ASHRAE HVAC S&E Ch. 40 |
 | Valve | Kv = Q/√(Δp/SG) (m³/h, bar); Cv = 1.156 Kv | IEC 60534-2-1 |
 | Lifecycle cost | Capex + annual cost × [1 − (1 + r)^−n]/r | NIST Handbook 135 |
-| Annual energy (screening) | Q_peak × EFLH / 3.517 × IPLV + auxiliaries | Replaced by the Phase 3 hourly simulation |
+| Annual energy | Σ over time steps of plant power × step (chillers + pumps + fans + auxiliaries); KPI uses 576 representative hours | [simulation.md](simulation.md) |
+| Chiller at any condition | P = Q × EIR_rated × f_PLR × COP_c,rated / COP_c; Q_cond = Q + P | [simulation.md](simulation.md) |
+| Psychrometrics | h = 1.006 t + W (2501 + 1.86 t); p_ws Hyland-Wexler | ASHRAE Fundamentals 2021 Ch. 1 |
 
 Unit tests in `services/engine/tests/test_calcs.py` reproduce each formula with a written hand calculation.

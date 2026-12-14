@@ -49,5 +49,5 @@ export function money(x: number, cur = "USD"): string {
 }
 
 export const prettyUnit = (u: string) =>
-  u.replace("kg/m3", "kg/m³").replace("m3/h", "m³/h").replace(/\bm3\b/, "m³").replace("degC", "°C")
+  u.replace(/^kWe$/, "kW").replace("kg/m3", "kg/m³").replace("m3/h", "m³/h").replace(/\bm3\b/, "m³").replace("degC", "°C")
     .replace("W/m2", "W/m²").replace(/\bm2\b/, "m²").replace("m/s2", "m/s²");

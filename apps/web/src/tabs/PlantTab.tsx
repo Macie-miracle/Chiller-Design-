@@ -18,11 +18,22 @@ export function PlantTab() {
   return (
     <>
       <Section title="Configuration">
-        <Segmented path="plant.cooling" label="Heat rejection" options={[["water", "Water-cooled"], ["air", "Air-cooled"]]} />
-        <Segmented path="plant.compressor" label="Compressor" options={[["centrifugal", "Centrifugal"], ["screw", "Screw"]]} />
-        <Segmented path="plant.topology" label="Pumping" options={[["variable_primary", "Variable primary"], ["primary_secondary", "Primary-secondary"]]} />
+        <Segmented path="plant.chiller_type" label="Chiller type" options={[["vapor_compression", "Vapour compression"], ["absorption", "Absorption"]]} />
+        {p.chiller_type === "absorption" ? (
+          <>
+            <Segmented path="plant.absorption.effect" label="Absorption" options={[["single", "Single effect"], ["double", "Double effect"]]} />
+            <Select path="plant.absorption.heat_source" label="Heat source" options={[["hot_water", "Hot water"], ["steam", "Steam"], ["direct_fired", "Direct fired"]]} />
+          </>
+        ) : (
+          <>
+            <Segmented path="plant.cooling" label="Heat rejection" options={[["water", "Water-cooled"], ["air", "Air-cooled"]]} />
+            <Segmented path="plant.compressor" label="Compressor" options={[["centrifugal", "Centrifugal"], ["screw", "Screw"]]} />
+          </>
+        )}
+        <Select path="plant.topology" label="Pumping" options={[["variable_primary", "Variable primary"], ["primary_secondary", "Primary-secondary"],
+          ["constant_primary", "Constant primary (3-way valves)"]]} />
         <Select path="plant.arrangement" label="Chiller arrangement" options={[["parallel", "Parallel"]]}
-          hint="Series chillers, thermal storage and heat recovery are modelled in a later phase." />
+          hint="Series chillers are modelled in a later phase." />
         <NumField path="plant.n_duty" label="Duty chillers" unit="" min={1} max={8} step={1} digits={0} />
         <Segmented path="plant.redundancy" label="Redundancy" options={[["N", "N"], ["N+1", "N+1"]]} />
         <NumField path="plant.sizing_margin" label="Sizing margin" unit="%" scale={100} min={0} max={0.5} digits={0} />
@@ -34,9 +45,18 @@ export function PlantTab() {
           <NumField path="plant.cws_c" label="Condenser water supply" unit="degC" />
           <NumField path="plant.cwr_c" label="Condenser water return" unit="degC" />
         </>}
-        <Select path="plant.fluid" label="Fluid" options={[["water", "Water"], ["ethylene_glycol", "Ethylene glycol"], ["propylene_glycol", "Propylene glycol"]]}
+        <Select path="plant.fluid" label="Fluid" options={[["water", "Water"], ["water_fixed", "Water, fixed ρ 1000 / cp 4.18 (reference)"], ["ethylene_glycol", "Ethylene glycol"], ["propylene_glycol", "Propylene glycol"]]}
           hint="Glycol needs CoolProp (server mode). The browser demo supports water only." />
-        {p.fluid !== "water" && <NumField path="plant.glycol_fraction" label="Glycol mass fraction" unit="%" scale={100} />}
+        {!p.fluid.startsWith("water") && <NumField path="plant.glycol_fraction" label="Glycol mass fraction" unit="%" scale={100} />}
+      </Section>
+      <Section title="Storage and heat recovery">
+        <NumField path="plant.storage_volume_m3" label="Chilled-water storage volume" unit="m3"
+          hint="Adds thermal inertia in the dynamic simulation (well-mixed tank)." />
+        <Segmented path="plant.thermal_storage" label="Storage tank" options={[[false, "None"], [true, "Installed"]]} />
+        {p.cooling === "water" && <>
+          <Segmented path="plant.heat_recovery" label="Condenser heat recovery" options={[[false, "Off"], [true, "On"]]} />
+          {p.heat_recovery && <NumField path="plant.heat_recovery_fraction" label="Recovered share of condenser heat" unit="%" scale={100} min={0} max={1} />}
+        </>}
       </Section>
       {expert && (
         <Section title="Piping and hydronics (expert)">
@@ -71,7 +91,7 @@ export function PlantTab() {
                 ))}
               </tbody>
             </table>
-            <p className="muted small">Ranked by lifecycle cost. Annual energy is a screening estimate until the Phase 3 hourly simulation.</p>
+            <p className="muted small">Ranked by lifecycle cost. Annual energy from the plant simulation (representative days); run the full year in the Simulation tab.</p>
           </div>
         ) : <p className="muted small">Builds alternatives (chiller count, compressor, pumping, air vs water) from this project and ranks them.</p>}
       </Section>

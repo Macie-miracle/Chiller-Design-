@@ -257,7 +257,7 @@ def test_refrigerant_cycle_energy_balance():
 
 
 def test_refrigerant_not_shown_without_property_model(monkeypatch):
-    monkeypatch.setattr(fluids, "coolprop", lambda: None)
+    monkeypatch.setattr(refrigerant, "property_library", lambda: None)
     m = default_model()
     r = refrigerant.cycle(m, data_for(m))
     assert not r["valid"] and "CoolProp" in r["reason"]

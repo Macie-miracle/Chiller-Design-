@@ -20,8 +20,24 @@ T0 = 273.15
 SUPPORTED = ["R134a", "R1234ze(E)", "R513A", "R410A", "R32", "R717", "R744", "R1233zd(E)", "R514A"]
 
 
-def cycle(model: dict, data: dict, q_evap_kw: float | None = None, t_cond_lvg_c: float | None = None) -> dict:
+def property_library():
+    """CoolProp for Python, or the browser's CoolProp WebAssembly build exposed by the Pyodide worker.
+
+    The browser build is used only by this study, so loop fluid properties stay the same for a session.
+    """
     cp = fluids.coolprop()
+    if cp is not None:
+        return cp
+    try:  # pragma: no cover - only inside the browser worker
+        import chillerdesign_coolprop_js as js  # type: ignore
+
+        return js
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def cycle(model: dict, data: dict, q_evap_kw: float | None = None, t_cond_lvg_c: float | None = None) -> dict:
+    cp = property_library()
     cfg = model["simulation"]["refrigerant"]
     fluid = cfg.get("fluid", "R134a")
     plant = model["plant"]

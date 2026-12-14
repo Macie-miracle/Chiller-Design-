@@ -27,6 +27,32 @@ async function init() {
 
 const ready = init();
 
+// CoolProp (WebAssembly, ~10 MB) loads in the background after the engine is ready; only the
+// refrigerant-cycle study uses it. Until it arrives that study reports "property library not loaded".
+async function loadCoolProp() {
+  await ready;
+  try {
+    const url = base + "coolprop/coolprop.js";
+    const mod = await import(/* @vite-ignore */ url);
+    const cp = await mod.default({ locateFile: (f: string) => base + "coolprop/" + f });
+    py!.registerJsModule("_coolprop_wasm", { PropsSI: cp.PropsSI, Props1SI: cp.Props1SI });
+    py!.runPython(`
+import sys, types, math, _coolprop_wasm
+_m = types.ModuleType("chillerdesign_coolprop_js")
+def _PropsSI(*a):
+    v = _coolprop_wasm.Props1SI(a[0], a[1]) if len(a) == 2 else _coolprop_wasm.PropsSI(*a)
+    if v is None or math.isnan(v) or math.isinf(v):
+        raise ValueError("CoolProp could not evaluate " + repr(a))
+    return float(v)
+_m.PropsSI = _PropsSI
+sys.modules["chillerdesign_coolprop_js"] = _m
+`);
+  } catch (e) {
+    console.warn("CoolProp did not load:", e);
+  }
+}
+loadCoolProp();
+
 self.onmessage = async (ev: MessageEvent) => {
   if (ev.data.base) { resolveBase(ev.data.base); return; }
   const { id, fn, args } = ev.data as { id: number; fn: string; args: unknown[] };
