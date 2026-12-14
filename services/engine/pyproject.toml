@@ -1,6 +1,6 @@
 [project]
 name = "chillerdesign"
-version = "0.2.0"
+version = "0.3.0"
 description = "Chilled-water plant design engine: one live model for calculations, BOQ, simulation and drawings"
 requires-python = ">=3.11"
 license = { text = "MIT" }

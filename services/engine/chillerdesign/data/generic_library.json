@@ -38,7 +38,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-300",
@@ -69,7 +89,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-350",
@@ -100,7 +140,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-400",
@@ -131,7 +191,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-450",
@@ -162,7 +242,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-500",
@@ -193,7 +293,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-550",
@@ -224,7 +344,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-650",
@@ -255,7 +395,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-750",
@@ -286,7 +446,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-850",
@@ -317,7 +497,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-1000",
@@ -348,7 +548,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-1200",
@@ -379,7 +599,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-CEN-1500",
@@ -410,7 +650,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-80",
@@ -441,7 +701,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-100",
@@ -472,7 +752,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-125",
@@ -503,7 +803,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-150",
@@ -534,7 +854,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-175",
@@ -565,7 +905,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-200",
@@ -596,7 +956,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-250",
@@ -627,7 +1007,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-300",
@@ -658,7 +1058,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-350",
@@ -689,7 +1109,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-WC-SCR-400",
@@ -720,7 +1160,27 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 35.0,
+    "part_load_cond_entering_c": {
+     "100": 29.4,
+     "75": 23.9,
+     "50": 18.3,
+     "25": 18.3
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "controls"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 35.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-80",
@@ -751,7 +1211,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-100",
@@ -782,7 +1261,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-125",
@@ -813,7 +1311,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-150",
@@ -844,7 +1361,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-175",
@@ -875,7 +1411,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-200",
@@ -906,7 +1461,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-250",
@@ -937,7 +1511,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-300",
@@ -968,7 +1561,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-350",
@@ -999,7 +1611,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-400",
@@ -1030,7 +1661,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-450",
@@ -1061,7 +1711,26 @@
     "phase": 3,
     "hz": 50
    },
-   "source": "GENERIC_SAMPLE"
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
   },
   {
    "model_id": "GEN-AC-SCR-500",
@@ -1092,14 +1761,1253 @@
     "phase": 3,
     "hz": 50
    },
+   "source": "GENERIC_SAMPLE",
+   "rating": {
+    "basis": "AHRI 550/590 standard rating conditions (SI equivalent)",
+    "chws_c": 6.7,
+    "ambient_c": 35.0,
+    "part_load_ambient_c": {
+     "100": 35.0,
+     "75": 26.7,
+     "50": 18.3,
+     "25": 12.8
+    }
+   },
+   "power_includes": [
+    "compressor",
+    "condenser_fans",
+    "controls"
+   ],
+   "max_ambient_c": 48.0,
+   "cap_temp_coeff_per_k": -0.01,
+   "chiller_type": "vapor_compression"
+  },
+  {
+   "model_id": "GEN-ABS-SE-100",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 100,
+   "nominal_kw": 351.7,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 4.4,
+    "W": 2.1,
+    "H": 2.5
+   },
+   "operating_weight_kg": 5500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
    "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-150",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 150,
+   "nominal_kw": 527.5,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 4.6,
+    "W": 2.1,
+    "H": 2.5
+   },
+   "operating_weight_kg": 6750,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-200",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 200,
+   "nominal_kw": 703.4,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 4.8,
+    "W": 2.2,
+    "H": 2.5
+   },
+   "operating_weight_kg": 8000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-300",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 300,
+   "nominal_kw": 1055.1,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 5.2,
+    "W": 2.3,
+    "H": 2.6
+   },
+   "operating_weight_kg": 10500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-400",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 400,
+   "nominal_kw": 1406.7,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 5.6,
+    "W": 2.4,
+    "H": 2.7
+   },
+   "operating_weight_kg": 13000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-500",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 500,
+   "nominal_kw": 1758.4,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 6.0,
+    "W": 2.5,
+    "H": 2.7
+   },
+   "operating_weight_kg": 15500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-650",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 650,
+   "nominal_kw": 2286.0,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 6.6,
+    "W": 2.6,
+    "H": 2.8
+   },
+   "operating_weight_kg": 19250,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-800",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 800,
+   "nominal_kw": 2813.5,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 7.2,
+    "W": 2.8,
+    "H": 2.9
+   },
+   "operating_weight_kg": 23000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-1000",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 1000,
+   "nominal_kw": 3516.9,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 8.0,
+    "W": 3.0,
+    "H": 3.1
+   },
+   "operating_weight_kg": 28000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-1200",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 1200,
+   "nominal_kw": 4220.2,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 8.8,
+    "W": 3.2,
+    "H": 3.2
+   },
+   "operating_weight_kg": 33000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-SE-1500",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_single",
+   "nominal_tr": 1500,
+   "nominal_kw": 5275.3,
+   "cop_thermal": {
+    "100": 0.7,
+    "75": 0.72,
+    "50": 0.71,
+    "25": 0.62
+   },
+   "heat_source": "hot_water",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 10.0,
+    "W": 3.5,
+    "H": 3.4
+   },
+   "operating_weight_kg": 40500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-100",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 100,
+   "nominal_kw": 351.7,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 4.4,
+    "W": 2.1,
+    "H": 2.5
+   },
+   "operating_weight_kg": 5500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-150",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 150,
+   "nominal_kw": 527.5,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 4.6,
+    "W": 2.1,
+    "H": 2.5
+   },
+   "operating_weight_kg": 6750,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-200",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 200,
+   "nominal_kw": 703.4,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 4.8,
+    "W": 2.2,
+    "H": 2.5
+   },
+   "operating_weight_kg": 8000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-300",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 300,
+   "nominal_kw": 1055.1,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 5.2,
+    "W": 2.3,
+    "H": 2.6
+   },
+   "operating_weight_kg": 10500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-400",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 400,
+   "nominal_kw": 1406.7,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 5.6,
+    "W": 2.4,
+    "H": 2.7
+   },
+   "operating_weight_kg": 13000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-500",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 500,
+   "nominal_kw": 1758.4,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 6.0,
+    "W": 2.5,
+    "H": 2.7
+   },
+   "operating_weight_kg": 15500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-650",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 650,
+   "nominal_kw": 2286.0,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 6.6,
+    "W": 2.6,
+    "H": 2.8
+   },
+   "operating_weight_kg": 19250,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-800",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 800,
+   "nominal_kw": 2813.5,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 7.2,
+    "W": 2.8,
+    "H": 2.9
+   },
+   "operating_weight_kg": 23000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-1000",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 1000,
+   "nominal_kw": 3516.9,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 8.0,
+    "W": 3.0,
+    "H": 3.1
+   },
+   "operating_weight_kg": 28000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-1200",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 1200,
+   "nominal_kw": 4220.2,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 8.8,
+    "W": 3.2,
+    "H": 3.2
+   },
+   "operating_weight_kg": 33000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "GEN-ABS-DE-1500",
+   "brand": "generic",
+   "category": "chiller",
+   "chiller_type": "absorption",
+   "cooling": "water",
+   "compressor": "absorption_double",
+   "nominal_tr": 1500,
+   "nominal_kw": 5275.3,
+   "cop_thermal": {
+    "100": 1.2,
+    "75": 1.24,
+    "50": 1.22,
+    "25": 1.05
+   },
+   "heat_source": "steam",
+   "solution_pump_kw_per_kw": 0.004,
+   "part_load_kw_per_tr": {
+    "100": 0.02,
+    "75": 0.02,
+    "50": 0.02,
+    "25": 0.02
+   },
+   "evap_dp_kpa": 60,
+   "cond_dp_kpa": 70,
+   "min_turndown_pct": 20,
+   "min_evap_flow_pct": 50,
+   "dimensions_m": {
+    "L": 10.0,
+    "W": 3.5,
+    "H": 3.4
+   },
+   "operating_weight_kg": 40500,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Generic absorption rating",
+    "chws_c": 6.7,
+    "cond_entering_c": 29.4,
+    "cond_leaving_c": 36.0
+   },
+   "power_includes": [
+    "solution_pump",
+    "controls"
+   ],
+   "min_ecwt_c": 20.0,
+   "max_ecwt_c": 34.0,
+   "cap_temp_coeff_per_k": -0.02,
+   "source": "GENERIC_SAMPLE"
+  },
+  {
+   "model_id": "REF-WC-1000",
+   "brand": "reference",
+   "category": "chiller",
+   "chiller_type": "vapor_compression",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_tr": 284.35,
+   "nominal_kw": 1000.0,
+   "part_load_kw_per_tr": {
+    "100": 0.703370568,
+    "75": 0.703370568,
+    "50": 0.703370568,
+    "25": 0.703370568
+   },
+   "evap_dp_kpa": 50,
+   "cond_dp_kpa": 60,
+   "min_turndown_pct": 10,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.8,
+    "W": 1.8,
+    "H": 2.4
+   },
+   "operating_weight_kg": 9000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "rating": {
+    "basis": "Reference test condition",
+    "chws_c": 7.0,
+    "cond_entering_c": 31.0,
+    "cond_leaving_c": 36.0,
+    "part_load_cond_entering_c": {
+     "100": 31.0,
+     "75": 31.0,
+     "50": 31.0,
+     "25": 31.0
+    }
+   },
+   "power_includes": [
+    "compressor"
+   ],
+   "min_ecwt_c": 15.5,
+   "max_ecwt_c": 38.0,
+   "cap_temp_coeff_per_k": 0.0,
+   "source": "REFERENCE_TEST: acceptance specification, COP 5.0 compressor-only at 7/12 degC CHW and 31/36 degC CW. Pressure drops, dimensions and weight are generic sample values."
   }
  ],
  "pump": {
   "efficiency": 0.75,
   "motor_efficiency": 0.93,
   "source": "GENERIC_SAMPLE",
-  "note": "Generic wire-to-water assumptions for concept selection."
+  "note": "Generic wire-to-water assumptions for concept selection.",
+  "curve": {
+   "shutoff_ratio": 1.25,
+   "source": "GENERIC_SAMPLE quadratic curve through the design point"
+  }
  },
  "tower": {
   "fan_kw_per_kw_rejected": 0.01,
@@ -1107,7 +3015,10 @@
   "nozzle_head_m": 2.0,
   "drift_pct_of_flow": 0.005,
   "min_approach_k": 2.8,
-  "source": "GENERIC_SAMPLE"
+  "source": "GENERIC_SAMPLE",
+  "design_approach_k": 4.0,
+  "approach_exponent": 0.75,
+  "fan_speed_exponent": 0.5
  },
  "plant_room": {
   "chiller_service_clearance_m": 1.2,
@@ -1115,5 +3026,10 @@
  },
  "coil_dp_kpa": 40,
  "control_valve_dp_kpa": 40,
- "source": "GENERIC_SAMPLE"
+ "source": "GENERIC_SAMPLE",
+ "air_cooled": {
+  "condenser_fan_kw_per_kw_rejected": 0.025,
+  "itd_k": 15.0,
+  "source": "GENERIC_SAMPLE"
+ }
 }

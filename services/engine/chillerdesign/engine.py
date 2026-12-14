@@ -24,7 +24,7 @@ def _out(data, traces=(), warnings=()):
 def n_fluids(m, up):
     p = m["plant"]
     chw = fluids.properties(fluids.mean_temp(p["chws_c"], p["chwr_c"]), p["fluid"], float(p["glycol_fraction"] or 0))
-    cw = fluids.properties(fluids.mean_temp(p["cws_c"], p["cwr_c"]), "water")
+    cw = fluids.properties(fluids.mean_temp(p["cws_c"], p["cwr_c"]), "water_fixed" if p["fluid"] == "water_fixed" else "water")
     tr = [Trace("fluids.chw", "Chilled-water fluid properties", round(chw.density, 2), "kg/m3",
                 "rho, mu, cp at mean loop temperature",
                 {"T_mean": (fluids.mean_temp(p["chws_c"], p["chwr_c"]), "degC", "(CHWS + CHWR) / 2"),
@@ -42,7 +42,8 @@ def n_loads(m, up):
 
 def n_chillers(m, up):
     brand = (m["brands"].get("overrides") or {}).get("chillers") or m["brands"]["equipment"]
-    _, info, traces, warns = chillers.select(up["loads"]["data"]["peak_kw"], m["plant"], brand)
+    _, info, traces, warns = chillers.select(up["loads"]["data"]["peak_kw"], m["plant"], brand,
+                                             float(m["project"]["location"]["design_db_c"]))
     return _out(info, traces, warns)
 
 
@@ -65,11 +66,12 @@ def n_flows(m, up):
                               "Design for 5.5 to 7 K with coils selected for the same delta-T."))
     q_cw = 0.0
     if p["cooling"] == "water":
-        rej = cap + ch.get("input_kw_each", 0)
+        rej = ch.get("q_rej_kw_each") or cap + ch.get("input_kw_each", 0)
         q_cw = rej * 1000 / (f["cw"]["density"] * f["cw"]["cp"] * (p["cwr_c"] - p["cws_c"]))
         traces.append(Trace("flows.cw_each_ls", "CW flow per chiller", round(q_cw * 1000, 2), "L/s",
-                            "Q = (P_evap + P_input) / (rho cp range)",
-                            {"P_evap": (round(cap, 1), "kW", ""), "P_input": (round(ch.get('input_kw_each', 0), 1), "kW", ""),
+                            "Q = Q_cond / (rho cp range),  Q_cond = Q_evap + P_input (+ Q_gen for absorption)",
+                            {"Q_cond": (round(rej, 1), "kW", "condenser heat rejection at design"),
+                             "rho": (round(f["cw"]["density"], 1), "kg/m3", ""), "cp": (round(f["cw"]["cp"], 1), "J/kg.K", ""),
                              "range": (round(p["cwr_c"] - p["cws_c"], 2), "K", "")}, "Energy balance"))
     return _out({"chw_each": q_chw, "cw_each": q_cw, "dt": dt}, traces, warns)
 
@@ -78,7 +80,8 @@ def n_topology(m, up):
     ch = up["chillers"]["data"]
     fl = up["flows"]["data"]
     min_frac = (ch.get("model") or {}).get("min_evap_flow_pct", 40) / 100
-    topo = topology.build(m["plant"], m["piping"], fl["chw_each"], fl["cw_each"], ch["n_duty"], ch["n_total"], min_frac)
+    topo = topology.build(m["plant"], m["piping"], fl["chw_each"], fl["cw_each"], ch["n_duty"], ch["n_total"], min_frac,
+                          m["loads"].get("ahus"))
     return _out(topo)
 
 
@@ -108,7 +111,7 @@ def n_hydraulics(m, up):
     evap = float(model.get("evap_dp_kpa") or 50) * 1000
     cond = float(model.get("cond_dp_kpa") or 0) * 1000
     tl = lib["tower"]
-    circ = hydraulics.circuits(plant, ch["n_total"])
+    circ = hydraulics.circuits(up["topology"]["data"])
     heads, traces = {}, []
     rho_chw, rho_cw = f["chw"]["density"], f["cw"]["density"]
     if plant["topology"] == "primary_secondary":
@@ -149,7 +152,7 @@ def n_pumps(m, up):
         role = c["role"]
         if role == "condenser":
             q, dp, rho = fl["cw_each"], heads["cw"], f["cw"]["density"]
-        elif role == "primary_constant":
+        elif role == "primary_constant" and "chw_primary" in heads:
             q, dp, rho = fl["chw_each"], heads["chw_primary"], f["chw"]["density"]
         elif role == "secondary_variable":
             q, dp, rho = fl["chw_each"], heads["chw_secondary"], f["chw"]["density"]
@@ -171,7 +174,8 @@ def n_tower(m, up):
     ch = up["chillers"]["data"]
     f = up["fluids"]["data"]["cw"]
     wb = m["project"]["location"]["design_wb_c"]
-    data, traces, warns = tower.size(ch.get("capacity_each_kw", 0), ch.get("input_kw_each", 0), ch["n_total"],
+    cap = ch.get("capacity_each_kw", 0)
+    data, traces, warns = tower.size(cap, (ch.get("q_rej_kw_each") or cap) - cap, ch["n_total"],
                                      ch["n_duty"], p["cws_c"], p["cwr_c"], wb, f["density"], f["cp"],
                                      library.generic()["tower"])
     return _out(data, traces, warns)
@@ -213,59 +217,64 @@ def n_aux(m, up):
 
 
 def n_energy(m, up):
-    """Screening annual energy (EFLH method). Replaced by the 8,760-h simulation in Phase 3."""
+    """Annual energy from the plant simulation on 576 representative hours (month x weekday/weekend x hour).
+
+    Same equipment, tower and pump models as the full 8,760-h run in the Simulation tab, so the live KPI
+    and the detailed run agree to within the averaging of the representative days.
+    """
+    from .sim import runs
+
+    data = {k: up[k]["data"] for k in ("chillers", "loads", "pumps", "tower", "fluids", "flows", "topology")}
+    ty = runs.typical_year(m, data)
     ch = up["chillers"]["data"]
-    ld = up["loads"]["data"]
     pl = up["pumps"]["data"]["list"]
     tw = up["tower"]["data"]
     tariff = m["project"]["tariff"]
     econ = m["project"]["economics"]
-    peak_tr = ld["peak_tr"]
-    eflh = ld["eflh"]
-    model = ch.get("model") or {}
-    installed_tr = ch.get("installed_duty_kw", 0) / KW_PER_TR
-    load_frac = peak_tr / installed_tr if installed_tr else 1.0
-    kw_tr_design = chillers.kw_per_tr_at(model["part_load_kw_per_tr"], load_frac) if model else 0
-    chiller_kw = peak_tr * kw_tr_design
-    pump_kw = sum(p["elec_kw"] for p in pl if not p["standby"])
-    fan_kw = tw.get("fan_kw_each", 0) * tw.get("duty_cells", 0)
-    design_kw = chiller_kw + pump_kw + fan_kw
+    peak_kw_load = up["loads"]["data"]["peak_kw"]
+    pk = ty["peak_op"]
+    design_kw = pk["plant_kw"]
+    peak_tr = pk["delivered_kw"] / KW_PER_TR
     plant_kw_tr = design_kw / peak_tr if peak_tr else 0
-    iplv = ch.get("iplv", 0)
-    e_ch = ld["peak_kw"] * eflh / KW_PER_TR * iplv
-    e_pump = sum(p["elec_kw"] * eflh * (0.5 if "variable" in p["role"] else 1.0) for p in pl if not p["standby"])
-    e_fan = fan_kw * eflh * 0.6
-    annual = e_ch + e_pump + e_fan
-    blended = sum(x["rate"] * x["share_of_cooling"] for x in tariff["periods"])
+    annual = ty["plant_kwh"]
     demand_cost = design_kw * float(tariff["demand_charge_per_kw_month"]) * 12
-    cost = annual * blended + demand_cost
+    thermal = ty["heat_input_kwh"] * float(m["simulation"].get("thermal_rate_per_kwh") or 0)
+    cost = ty["energy_cost"] + demand_cost + thermal
+    blended = ty["energy_cost"] / annual if annual else 0
     connected = (ch.get("input_kw_each", 0) * ch["n_total"] + sum(p["motor_kw"] for p in pl)
                  + tw.get("fan_kw_each", 0) * tw.get("cells", 0))
+    sample = (ch.get("model") or {}).get("source") == "GENERIC_SAMPLE"
     traces = [
         Trace("energy.plant_kw_per_tr", "Plant efficiency at design", round(plant_kw_tr, 3), "kW/TR",
-              "(P_chillers + P_pumps + P_fans) / Q_peak",
-              {"P_chillers": (round(chiller_kw, 1), "kW",
-                              f"duty chillers sharing the peak at {load_frac*100:.0f} % load, {kw_tr_design:.3f} kW/TR"),
-               "P_pumps": (round(pump_kw, 1), "kW", "duty pumps, electrical"),
-               "P_fans": (round(fan_kw, 1), "kW", "duty tower fans"),
-               "Q_peak": (round(peak_tr, 1), "TR", "design load")}, "Definition", sample_data=True),
-        Trace("energy.annual_kwh", "Annual plant energy (screening)", round(annual), "kWh/yr",
-              "E = Q_peak x EFLH / 3.517 x IPLV + pumps x EFLH x f_vs + fans x EFLH x 0.6",
-              {"Q_peak": (round(ld["peak_kw"], 1), "kW", ""), "EFLH": (round(eflh), "h", "equivalent full-load hours"),
-               "IPLV": (round(iplv, 3), "kW/TR", "chiller part-load rating"),
-               "f_vs": (0.5, "-", "variable-speed pump energy factor (assumption); 1.0 for constant speed")},
-              "Screening estimate; the Phase 3 hourly simulation replaces it", sample_data=True),
+              "(P_chillers + P_pumps + P_fans + P_aux) / Q_peak",
+              {"P_chillers": (round(pk["chiller_kw"], 1), "kW",
+                              f"{pk['n_on']} chillers at {pk['plr']*100:.0f} % load, design weather"),
+               "P_pumps": (round(pk["chw_pump_kw"] + pk["cw_pump_kw"], 1), "kW", "CHW + CW pumps, electrical"),
+               "P_fans": (round(pk["fan_kw"], 1), "kW", "tower / condenser fans"),
+               "P_aux": (round(pk["plant_kw"] - pk["chiller_kw"] - pk["chw_pump_kw"] - pk["cw_pump_kw"] - pk["fan_kw"], 1),
+                         "kW", "other auxiliaries"),
+               "Q_peak": (round(peak_tr, 1), "TR", "design load delivered")},
+              "Plant operating-point model (docs/simulation.md)", sample_data=sample),
+        Trace("energy.annual_kwh", "Annual plant energy", round(annual), "kWh/yr",
+              "E = sum over representative hours (P_plant x hours represented)",
+              {"steps": (ty["steps"], "-", "month x weekday/weekend x hour-of-day averages of the 8,760-h year"),
+               "Q_cooling": (round(ty["cooling_kwh"]), "kWh", "cooling delivered"),
+               "E_chillers": (round(ty["chiller_kwh"]), "kWh", ""), "E_pumps": (round(ty["pump_kwh"]), "kWh", ""),
+               "E_fans": (round(ty["fan_kwh"]), "kWh", ""), "E_aux": (round(ty["aux_kwh"]), "kWh", "")},
+              f"Plant simulation; weather: {ty['weather_source']}; load: {ty['load_source']}", sample_data=sample,
+              notes="Run the full 8,760-h or sub-hourly simulation in the Simulation tab for hourly detail."),
         Trace("energy.annual_cost", "Annual energy cost", round(cost), m["project"]["currency"],
-              "C = E x blended rate + design kW x demand charge x 12",
-              {"E": (round(annual), "kWh", ""), "rate": (round(blended, 4), "USD/kWh", "time-of-use blend by share of cooling"),
+              "C = sum(E_h x TOU rate_h) + design kW x demand charge x 12 (+ heat input x thermal rate)",
+              {"E": (round(annual), "kWh", ""), "rate": (round(blended, 4), "USD/kWh", "average of the time-of-use rates"),
                "demand": (tariff["demand_charge_per_kw_month"], "USD/kW-month", "demand charge"),
                "kW": (round(design_kw, 1), "kW", "plant design demand")},
               "Project tariff" + (" (PLACEHOLDER values: enter your utility tariff)" if tariff.get("placeholder") else "")),
     ]
     return _out({"design_kw": design_kw, "plant_kw_per_tr": plant_kw_tr, "annual_kwh": annual, "annual_cost": cost,
+                 "cooling_kwh": ty["cooling_kwh"], "unmet_kwh": ty["unmet_kwh"], "heat_input_kwh": ty["heat_input_kwh"],
                  "blended_rate": blended, "demand_cost": demand_cost, "connected_kw": connected,
                  "years": econ["years"], "discount_rate": econ["discount_rate"],
-                 "maintenance_pct": econ["maintenance_pct_capex"]}, traces)
+                 "maintenance_pct": econ["maintenance_pct_capex"], "design_load_kw": peak_kw_load}, traces)
 
 
 def n_controls_est(m, up):
@@ -314,15 +323,16 @@ NODES = [
     Node("loads", n_loads, ["loads"]),
     Node("chillers", n_chillers, ["plant", "brands"], ["loads"]),
     Node("flows", n_flows, ["plant"], ["fluids", "chillers"]),
-    Node("topology", n_topology, ["plant", "piping"], ["chillers", "flows"]),
+    Node("topology", n_topology, ["plant", "piping", "loads.ahus"], ["chillers", "flows"]),
     Node("pipes", n_pipes, ["piping"], ["topology", "fluids"]),
-    Node("hydraulics", n_hydraulics, ["hydronics", "plant"], ["pipes", "chillers", "fluids"]),
+    Node("hydraulics", n_hydraulics, ["hydronics", "plant"], ["pipes", "chillers", "fluids", "topology"]),
     Node("pumps", n_pumps, [], ["hydraulics", "flows", "topology", "fluids"]),
     Node("tower", n_tower, ["plant", "project.location"], ["chillers", "fluids"]),
     Node("aux", n_aux, ["hydronics", "piping", "plant"], ["pipes", "topology", "fluids", "tower", "flows",
                                                           "hydraulics", "chillers"]),
-    Node("energy", n_energy, ["project.tariff", "project.economics", "project.currency"],
-         ["chillers", "loads", "pumps", "tower"]),
+    Node("energy", n_energy, ["project.tariff", "project.economics", "project.currency", "project.location",
+                              "controls", "simulation", "loads", "plant"],
+         ["chillers", "loads", "pumps", "tower", "fluids", "flows", "topology"]),
     Node("controls_est", n_controls_est, ["brands.bms"], ["topology", "chillers"]),
     Node("boq", n_boq, ["costs", "brands", "piping.material"],
          ["chillers", "pumps", "tower", "topology", "pipes", "aux", "energy", "controls_est"]),

@@ -72,7 +72,7 @@ def build(ctx: dict, costs: dict, brands: dict) -> dict:
 
     # 1 Chillers
     if model:
-        key = f"chiller_{plant['cooling']}_{plant['compressor']}_per_tr"
+        key = f"chiller_{plant['cooling']}_{model['compressor']}_per_tr"
         s, i, src = rb.get(key)
         tr = model["nominal_tr"]
         lines.append(_line("chillers", key, f"Chiller {model['model_id']}, {tr} TR "
@@ -134,6 +134,16 @@ def build(ctx: dict, costs: dict, brands: dict) -> dict:
         s, i, src = rb.get("control_valve_each", dn)
         lines.append(_line("valves", f"control_valve_each:{dn}", f"Bypass control valve CV-BYP, DN{dn}, "
                            f"Kv {ctx['aux']['bypass_valve']['kv']:.0f}", "no", 1, s, i, src, "minimum-flow bypass"))
+    ahu_valves = defaultdict(int)
+    for c in ctx["topology"]["components"]:
+        if c["type"] == "ahu":
+            dn = ctx["pipes"][f"P-{c['id'].replace('-', '')}-S"]["dn"]
+            ahu_valves[(c.get("valve", "2way"), dn)] += 1
+    for (kind, dn), n in sorted(ahu_valves.items()):
+        rk = "three_way_valve_each" if kind == "3way" else "control_valve_each"
+        s, i, src = rb.get(rk, dn)
+        lines.append(_line("valves", f"{rk}:{dn}", f"AHU coil {'three-way' if kind == '3way' else 'two-way'} control "
+                           f"valve, DN{dn}", "no", n, s, i, src, "one per AHU coil from the AHU list"))
     for dn in sorted(ins_len):
         s, i, src = rb.get("insulation_per_m", dn)
         lines.append(_line("insulation", f"insulation_per_m:{dn}", f"CHW pipe insulation with vapour barrier, DN{dn}",

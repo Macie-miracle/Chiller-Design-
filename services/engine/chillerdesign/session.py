@@ -21,6 +21,8 @@ class Session:
         self.revisions: list[dict] = []
         self.result = collect(self.graph.run(self.model), self.model)
         self.prev_values: dict = {}
+        self.runs: dict = {}  # last simulation record per mode (used by the calc notes)
+        self.verification: dict | None = None
 
     def _value_map(self) -> dict:
         return {k: t["value"] for k, t in self.result["traces"].items()}
