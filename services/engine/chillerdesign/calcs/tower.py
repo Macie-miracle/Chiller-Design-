@@ -18,9 +18,10 @@ def size(evap_kw_each: float, input_kw_each: float, n_total: int, n_duty: int, c
                               f"Raise condenser supply to at least {wb + lib['min_approach_k']:.1f} degC."))
     traces = [
         Trace("tower.heat_rejection_kw", "Heat rejection per cell", round(q_rej, 1), "kW",
-              "Q_rej = Q_evap + P_compressor",
+              "Q_rej = Q_evap + P_input",
               {"Q_evap": (round(evap_kw_each, 1), "kW", "chiller capacity"),
-               "P_comp": (round(input_kw_each, 1), "kW", "chiller input power at full load")},
+               "P_input": (round(input_kw_each, 1), "kW", "chiller input reaching the condenser at design "
+                           "(compressor power; generator heat + solution pump for absorption)")},
               "Energy balance; ASHRAE HVAC Systems and Equipment 2020, Ch. 40", sample_data=True),
         Trace("tower.flow_ls", "Condenser water flow per cell", round(flow * 1000, 2), "L/s",
               "Q_cw = Q_rej / (rho cp range)",

@@ -27,7 +27,14 @@ def kw_per_tr_at(plv: dict, load_frac: float) -> float:
     return pts[-1][1]
 
 
-def select(peak_kw: float, plant: dict, brand: str) -> tuple[dict | None, dict, list[Trace], list[Warning_]]:
+def compressor_key(plant: dict) -> str:
+    """Library 'compressor' field: the compressor type, or absorption_single/double for absorption plants."""
+    if plant.get("chiller_type") == "absorption":
+        return f"absorption_{(plant.get('absorption') or {}).get('effect', 'single')}"
+    return plant["compressor"]
+
+
+def select(peak_kw: float, plant: dict, brand: str, design_db: float = 35.0) -> tuple[dict | None, dict, list[Trace], list[Warning_]]:
     """Pick the smallest catalogue model with capacity >= required per-chiller capacity."""
     warnings: list[Warning_] = []
     traces: list[Trace] = []
@@ -35,13 +42,14 @@ def select(peak_kw: float, plant: dict, brand: str) -> tuple[dict | None, dict, 
     margin = float(plant.get("sizing_margin", 0.1))
     n_total = n + (1 if plant.get("redundancy") == "N+1" else 0)
     req_each = peak_kw * (1 + margin) / n
-    models = library.chillers(plant["cooling"], plant["compressor"], brand)
+    comp = compressor_key(plant)
+    models = library.chillers(plant["cooling"], comp, brand)
     used_brand = brand
     if not models:
         warnings.append(Warning_("BRAND_NO_DATA", "warning", "brands.equipment",
                                  f"No chiller data is loaded for brand '{brand}'. Using generic sample data.",
                                  "Import the manufacturer's catalog in the Brand tab."))
-        models = library.chillers(plant["cooling"], plant["compressor"], "generic")
+        models = library.chillers(plant["cooling"], comp, "generic")
         used_brand = "generic"
     chosen = next((m for m in models if m["nominal_kw"] >= req_each), None)
     if chosen is None:
@@ -79,12 +87,8 @@ def select(peak_kw: float, plant: dict, brand: str) -> tuple[dict | None, dict, 
                             {"A": (plv["100"], "kW/TR", "100 % load"), "B": (plv["75"], "kW/TR", "75 % load"),
                              "C": (plv["50"], "kW/TR", "50 % load"), "D": (plv["25"], "kW/TR", "25 % load")},
                             "AHRI 550/590 (2023) Sec. 5.4", sample_data=chosen["source"] == "GENERIC_SAMPLE"))
-        p_in = cap / KW_PER_TR * plv["100"]
-        info["input_kw_each"] = p_in
-        traces.append(Trace("chillers.input_kw_each", "Chiller input power at full load", round(p_in, 1), "kW",
-                            "P = Q / 3.517 x kW/TR",
-                            {"Q": (cap, "kW", "chiller capacity"), "kW/TR": (plv["100"], "kW/TR", "full load")},
-                            "Definition", sample_data=True))
+        info["input_kw_each"], info["q_rej_kw_each"], info["q_gen_kw_each"], t = design_point(chosen, plant, design_db)
+        traces.append(t)
         if over > 0.30:
             warnings.append(Warning_("OVERSIZED", "warning", "chillers.selection",
                                      f"Installed duty capacity is {over*100:.0f} % above the design load.",
@@ -92,3 +96,42 @@ def select(peak_kw: float, plant: dict, brand: str) -> tuple[dict | None, dict, 
         lift_k = (plant["cwr_c"] if plant["cooling"] == "water" else 35.0) - plant["chws_c"]
         info["lift_k"] = lift_k
     return chosen, info, traces, warnings
+
+
+def design_point(item: dict, plant: dict, design_db: float) -> tuple[float, float, float, Trace]:
+    """Chiller input, heat rejection and heat input at the project design condition (full load).
+
+    Uses the same equipment model as the simulation (sim.equipment), so the design schedule and the
+    simulated design hour agree. Water-cooled: CW enters at plant.cws_c with design condenser flow.
+    """
+    from ..sim.equipment import chiller_point
+
+    cap = float(item["nominal_kw"])
+    sample = item["source"] == "GENERIC_SAMPLE"
+    if plant["cooling"] == "air":
+        pt = chiller_point(item, cap, plant["chws_c"], t_air=design_db)
+        cond = {"T_air": (design_db, "degC", "design outdoor dry-bulb at the condenser coil")}
+    else:
+        cws, cwr = plant.get("cws_c", 29.4), plant.get("cwr_c", 35.0)
+        rng = cwr - cws
+        pt0 = chiller_point(item, cap, plant["chws_c"], t_cw_in=cws)
+        flow = pt0.q_cond_kw / (4.18 * rng)
+        pt = chiller_point(item, cap, plant["chws_c"], t_cw_in=cws, cw_flow_kg_s=flow)
+        cond = {"T_cw,in": (cws, "degC", "design condenser water supply"),
+                "T_cw,out": (round(pt.t_cond_lvg_c or 0, 2), "degC", "condenser leaving (coupled solution)")}
+    if item.get("chiller_type") == "absorption":
+        t = Trace("chillers.input_kw_each", "Absorption chiller heat input at full load", round(pt.q_gen_kw, 1), "kW",
+                  "Q_gen = Q_evap / COP_thermal;  Q_rej = Q_evap + Q_gen + P_pump",
+                  {"Q_evap": (round(pt.q_evap_kw, 1), "kW", "capacity"),
+                   "COP_th": (round(pt.cop, 3), "-", "thermal COP (GENERIC_SAMPLE curve)"),
+                   "P_pump": (round(pt.power_kw, 2), "kW", "solution pump"), **cond},
+                  "Absorption chiller energy balance (ASHRAE Handbook - Refrigeration, Ch. 18)", sample_data=sample)
+    else:
+        t = Trace("chillers.input_kw_each", "Chiller input power at design", round(pt.power_kw, 1), "kW",
+                  "P = Q x EIR_rated x f_PLR x COP_c,rated / COP_c;  Q_cond = Q + P",
+                  {"Q": (round(pt.q_evap_kw, 1), "kW", "chiller capacity at design"),
+                   "kW/TR@rating": (item["part_load_kw_per_tr"]["100"], "kW/TR", "rated full load"),
+                   "COP": (round(pt.cop, 3), "-", "at the design condition"), **cond},
+                  "Generic lift-corrected chiller model (docs/formulas.md, Simulation)", sample_data=sample,
+                  notes="Power curve includes: " + ", ".join(item.get("power_includes", ["compressor"])))
+    return pt.power_kw, pt.q_cond_kw, pt.q_gen_kw, t

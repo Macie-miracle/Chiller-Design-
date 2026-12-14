@@ -30,7 +30,8 @@ class RevReq(BaseModel):
 
 
 RPC_ALLOWED = {"info", "sample", "open_project", "patch", "options", "compare_brands", "save_revision", "compare",
-               "import_library", "add_brand", "boq_xlsx_b64"}
+               "import_library", "add_brand", "boq_xlsx_b64", "simulate", "cfd_import", "cfd_clear", "weather_import",
+               "sim_presets", "sim_compare", "verify", "calc_notes", "annual_csv"}
 
 
 class RpcReq(BaseModel):

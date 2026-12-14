@@ -1,10 +1,10 @@
 # ChillerDesign
 
 Chilled-water plant design from **one live project model**: loads, plant configuration, equipment selection,
-pipe and pump sizing, BOQ (and, in later phases, the 8,760-hour simulation, CAD drawings, calculation notes and
-controls) are all generated from the same model and update automatically when anything changes.
+pipe and pump sizing, simulation, calculation notes and BOQ (and, in later phases, CAD drawings and control
+sequences) are all generated from the same model and update automatically when anything changes.
 
-**Try it:** https://macie-miracle.github.io/chiller-design-/ (the calculation engine runs in your browser; nothing to install).
+**Try it:** https://macie-miracle.github.io/Chiller-Design-/ (the calculation engine runs in your browser; nothing to install). The address is case-sensitive.
 
 > **Data policy.** The app ships with brand-neutral **GENERIC_SAMPLE** equipment data and **PLACEHOLDER** unit rates,
 > labelled everywhere they are used. It never invents manufacturer performance data. Load real catalogs or AHRI
@@ -15,10 +15,29 @@ controls) are all generated from the same model and update automatically when an
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Architecture, data model, dependency graph | Done ([plan](docs/architecture.md)) |
-| 2 | MVP: Brand tab, plant configurator, calculations, live BOQ | **This release** |
-| 3 | 8,760-hour simulation, what-if sliders, calculation notes (PDF/Word) | Next |
+| 2 | MVP: Brand tab, plant configurator, calculations, live BOQ | Done |
+| 3 | Simulation (design point, hydraulic network, annual, dynamic, refrigerant cycle, CFD import), calculation notes | **This release** |
 | 4 | CAD drawings (DXF/PDF/IFC), printing with title blocks | Planned |
 | 5 | Controls (Guideline 36 sequences, BACnet points), revision comparison UI | Planned |
+
+### What Phase 3 adds
+
+- **Simulation tab** with four modes (design-point sizing, hydraulic network, part-load and annual energy at 5-60 min
+  steps, dynamic operation and controls with play/pause/step) and two specialist studies (refrigerant cycle with CoolProp,
+  CFD case export and validated result import). See [docs/simulation.md](docs/simulation.md).
+- **AHU coil branches** replace the single building load: each AHU has its own share, outdoor-air fraction, room state and
+  optional 8,760-h profile (coincident peak), its own control valve in the BOQ, and its own branch in the network.
+- **Plant types**: constant primary (3-way valves), variable primary, primary-secondary (decoupler flow and reversal),
+  water- and air-cooled vapour compression, single- or double-effect absorption, thermal storage, condenser heat recovery.
+- **Schematic layers** (fluid flow, heat, electrical, control signals), arrows from the calculated flow direction, and an
+  **inspector**: click a pipe for flow, temperatures and pressure drop; click a component for its operating point, inputs,
+  limits and source data. A process view shows the building-air, chilled-water, refrigerant and condenser-water / dry-air paths.
+- **Controls tab**: editable setpoints, staging thresholds and delays, minimum run/off times, sensor and actuator response.
+- **Compare** alternatives (1 large vs 2 staged chillers, air vs water, CHW reset): delivered cooling, peak power, annual
+  energy, operating hours, cost; **Adopt** applies a design alternative to the project (schedule, schematic and BOQ follow).
+- **Reference plant** (1,000 kW acceptance test) with automated verification in the app and in `pytest`.
+- **Calc Notes tab**: HTML / Word / print-to-PDF document with every formula, input, source and simulation run record.
+- Annual energy on the KPI bar now comes from the plant simulation (representative days) instead of the EFLH screening.
 
 ### What Phase 2 does
 
@@ -46,7 +65,7 @@ controls) are all generated from the same model and update automatically when an
 # Engine + API
 cd services/engine
 pip install -e ".[dev,server]"
-pytest -q                                # 42 tests, hand calculations included
+pytest -q                                # 73 tests: hand calculations, reference plant, scenarios
 uvicorn chillerdesign.server:app --reload  # http://localhost:8000/docs
 
 # Web app (in-browser engine)
@@ -68,6 +87,8 @@ services/engine/          Python engine (pure Python; CoolProp optional) + FastA
   chillerdesign/calcs/        fluids, pipes, chillers, pumps, tower, auxiliaries, topology, loads
   chillerdesign/boq.py        quantity take-off, pricing, revision diff
   chillerdesign/options.py    option generator and ranking
+  chillerdesign/sim/          equipment models, hydraulic network, annual/dynamic runs, refrigerant, CFD, verification
+  chillerdesign/calcnotes.py  calculation notes (HTML / Word)
   chillerdesign/data/         GENERIC_SAMPLE library, placeholder rates, sample projects
 libraries/schema/         catalog import format
 docs/                     architecture and formula references

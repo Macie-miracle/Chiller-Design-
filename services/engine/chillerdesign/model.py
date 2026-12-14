@@ -33,8 +33,8 @@ def default_model() -> dict:
             "tariff": {
                 "kind": "tou_demand",
                 "periods": [
-                    {"name": "Peak", "rate": 0.16, "share_of_cooling": 0.7},
-                    {"name": "Off-peak", "rate": 0.11, "share_of_cooling": 0.3},
+                    {"name": "Peak", "rate": 0.16, "share_of_cooling": 0.7, "hours": [8, 22]},
+                    {"name": "Off-peak", "rate": 0.11, "share_of_cooling": 0.3, "hours": [22, 8]},
                 ],
                 "demand_charge_per_kw_month": 6.0,
                 "placeholder": True,
@@ -44,11 +44,16 @@ def default_model() -> dict:
         "brands": {"equipment": "generic", "bms": "generic_bacnet",
                    "overrides": {"chillers": None, "pumps": None, "towers": None}},
         "loads": {"mode": "quick", "building_type": "office", "area_m2": 20000.0, "w_per_m2": None,
-                  "peak_kw": None, "diversity": 1.0, "hourly_kw": None, "eflh": None},
+                  "peak_kw": None, "diversity": 1.0, "hourly_kw": None, "eflh": None,
+                  # Air-handling units served by the plant. Shares split the design load; an AHU may carry its
+                  # own hourly profile (kW) for coincident-peak analysis.
+                  "ahus": default_ahus(4)},
         "plant": {
+            "chiller_type": "vapor_compression",  # vapor_compression | absorption
+            "absorption": {"effect": "single", "heat_source": "hot_water", "source_temp_c": 95.0},
             "cooling": "water",  # water | air
             "compressor": "centrifugal",  # centrifugal | screw
-            "topology": "variable_primary",  # variable_primary | primary_secondary
+            "topology": "variable_primary",  # constant_primary | variable_primary | primary_secondary
             "arrangement": "parallel",  # parallel (series later)
             "n_duty": 3,
             "redundancy": "N+1",  # N | N+1
@@ -56,7 +61,8 @@ def default_model() -> dict:
             "chws_c": 6.7, "chwr_c": 12.2,
             "cws_c": 32.0, "cwr_c": 37.0,
             "fluid": "water", "glycol_fraction": 0.0,
-            "thermal_storage": False, "heat_recovery": False,
+            "thermal_storage": False, "storage_volume_m3": 0.0,
+            "heat_recovery": False, "heat_recovery_fraction": 0.0,
         },
         "piping": {
             "material": "steel_sch40", "max_friction_pa_m": 400.0, "velocity_factor": 1.0,
@@ -70,8 +76,43 @@ def default_model() -> dict:
                       "fill_temp_c": 25.0, "max_temp_c": 40.0, "relief_margin_kpa": 100.0,
                       "cycles_of_concentration": 4.0, "volume_allowance": 1.25},
         "costs": {"pipe_waste_pct": 5.0, "contingency_pct": 10.0, "rate_overrides": {}},
+        "controls": {
+            "chws_setpoint_c": None,  # None = design CHW supply
+            "cws_setpoint_c": None,  # tower leaving water; None = design condenser supply
+            "min_ecwt_c": 15.5,  # lowest condenser water the chillers accept
+            "dp_setpoint_kpa": None,  # None = index coil + valve design drop
+            "pump_min_speed": 0.3,
+            "tower_fan_min_speed": 0.2,
+            "stage_up_plr": 0.90, "stage_down_plr": 0.40,
+            "stage_up_delay_s": 600, "stage_down_delay_s": 900,
+            "chiller_start_delay_s": 180, "min_run_s": 900, "min_off_s": 600,
+            "chiller_ramp_pct_per_min": 10.0,
+            "sensor_tau_s": 30.0, "valve_stroke_s": 60.0, "valve_characteristic": "equal_percentage",
+            "supply_air_c": 13.0, "use_standby": False,
+        },
+        "simulation": {
+            "weather": {"kind": "synthetic", "data": None, "constant_db_c": None, "constant_wb_c": None},
+            "timestep_min": 60,
+            "load_profile": "generic",  # generic (occupancy x weather) | constant (design load every hour)
+            "load_scale": 1.0,
+            "auxiliaries_kw": 0.0,  # other plant auxiliaries (controls, ventilation) always on
+            "auxiliary_override_kw": None,  # replaces calculated pump + fan power when set (reference tests)
+            "grid_kgco2_per_kwh": 0.6, "grid_factor_placeholder": True,
+            "thermal_rate_per_kwh": 0.05,  # absorption heat input cost, placeholder
+            "scenarios": [],
+            "dynamic": {"duration_min": 90, "step_s": 10, "initial_load_frac": 0.5, "events": [
+                {"t_min": 5, "kind": "load", "value": 1.0}]},
+            "refrigerant": {"fluid": "R134a", "evap_approach_k": 1.5, "cond_approach_k": 1.5,
+                            "superheat_k": 5.0, "subcool_k": 3.0, "eta_isentropic": 0.75},
+            "cfd": {"case": None, "result": None},
+        },
         "layout": {"positions": {}},
     }
+
+
+def default_ahus(n: int, branch_m: float = 15.0) -> list[dict]:
+    return [{"id": f"AHU-{i}", "share": round(1.0 / n, 6), "oa_fraction": 0.15, "room_c": 24.0, "room_rh": 0.55,
+             "branch_m": branch_m, "hourly_kw": None} for i in range(1, n + 1)]
 
 
 def deep_merge(base: dict, over: dict) -> dict:
@@ -147,6 +188,13 @@ def validate(model: dict) -> list[str]:
         errs.append("loads.peak_kw: enter a peak load")
     if l["mode"] == "hourly" and not l.get("hourly_kw"):
         errs.append("loads.hourly_kw: import an hourly load profile")
-    if p["cooling"] == "air" and p["compressor"] == "centrifugal":
+    if p["cooling"] == "air" and p["compressor"] == "centrifugal" and p.get("chiller_type") != "absorption":
         errs.append("plant.compressor: the generic library has no air-cooled centrifugal chillers; choose screw")
+    if p.get("chiller_type") == "absorption" and p["cooling"] == "air":
+        errs.append("plant.cooling: absorption chillers need water-cooled heat rejection")
+    ahus = l.get("ahus") or []
+    if not ahus:
+        errs.append("loads.ahus: at least one air-handling unit is needed")
+    elif abs(sum(float(a.get("share") or 0) for a in ahus) - 1.0) > 0.02:
+        errs.append("loads.ahus: AHU load shares must add up to 100 %")
     return errs

@@ -6,6 +6,11 @@
    "data_loaded": true
   },
   {
+   "id": "reference",
+   "name": "Reference test plant (acceptance spec)",
+   "data_loaded": true
+  },
+  {
    "id": "carrier",
    "name": "Carrier",
    "data_loaded": false

@@ -10,13 +10,16 @@ import { BrandTab, ProjectTab } from "./tabs/BrandTab";
 import { CalcsTab } from "./tabs/CalcsTab";
 import { LoadsTab } from "./tabs/LoadsTab";
 import { PlantTab } from "./tabs/PlantTab";
+import { ControlsTab } from "./tabs/ControlsTab";
+import { NotesTab } from "./tabs/NotesTab";
+import { SimTab } from "./tabs/SimTab";
 import { money } from "./units";
 
 const TABS = [
   ["brand", "Brand"], ["project", "Project"], ["loads", "Loads"], ["plant", "Plant"], ["calcs", "Calculations"],
   ["sim", "Simulation"], ["controls", "Controls"], ["drawings", "Drawings"], ["notes", "Calc Notes"], ["boq", "BOQ"],
 ] as const;
-const LATER: Record<string, string> = { sim: "Phase 3", notes: "Phase 3", drawings: "Phase 4", controls: "Phase 5" };
+const LATER: Record<string, string> = { drawings: "Phase 4" };
 
 export default function App() {
   const { state, busy, error, ms, expert, setExpert, update, load, loadSample, info } = useApp();
@@ -38,7 +41,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <div className="brand-mark"><b>ChillerDesign</b> <span className="muted small">v{info?.version} · Phase 2 MVP</span></div>
+        <div className="brand-mark"><b>ChillerDesign</b> <span className="muted small">v{info?.version} · Phase 3 · simulation</span></div>
         <input type="text" className="proj-name" defaultValue={state.model.meta.name} key={state.model.meta.name}
           onBlur={(e) => e.target.value !== state.model.meta.name && update("meta.name", e.target.value)} aria-label="Project name" />
         <div className="top-tools">
@@ -51,6 +54,7 @@ export default function App() {
             <option value="office">Sample: office</option>
             <option value="hospital">Sample: hospital</option>
             <option value="data_center">Sample: data centre</option>
+            <option value="reference">Reference plant (1,000 kW acceptance test)</option>
           </select>
           <button className="small" onClick={() => {
             const blob = new Blob([JSON.stringify(state.model, null, 1)], { type: "application/json" });
@@ -95,7 +99,7 @@ export default function App() {
       </div>
       {error && <div className="note error">{error}</div>}
 
-      <main className="main">
+      <main className={`main ${tab === "sim" || tab === "notes" ? "wide-panel" : ""}`}>
         <section className="panel">
           <nav className="tabs" role="tablist">
             {TABS.map(([id, label]) => (
@@ -111,9 +115,13 @@ export default function App() {
             {tab === "plant" && <PlantTab />}
             {tab === "calcs" && <CalcsTab />}
             {tab === "boq" && <BoqTab />}
+            {tab === "sim" && <SimTab />}
+            {tab === "controls" && <ControlsTab />}
+            {tab === "notes" && <NotesTab />}
             {LATER[tab] && (
               <div className="card"><h3>{TABS.find((t) => t[0] === tab)?.[1]}</h3>
-                <p>This tab arrives in {LATER[tab]}. It will read the same live model, so nothing will be typed in twice.</p></div>
+                <p>This tab arrives in {LATER[tab]}: 2D drawings and the 3D plant-room layout will use the same equipment IDs and
+                connections as the schematic, simulation and BOQ, so nothing will be typed in twice.</p></div>
             )}
           </div>
         </section>

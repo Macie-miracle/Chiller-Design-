@@ -1,0 +1,74 @@
+{
+ "meta": {
+  "name": "Reference plant: 1,000 kW water-cooled (acceptance test)",
+  "client": "Verification",
+  "notes": "Editable reference plant from the Phase 3 acceptance specification: 1,000 kW evaporator duty, COP 5.0 compressor-only, CHW 7/12 degC, CW 31/36 degC, outdoor 37 degC DB / 28 degC WB, plain water cp 4.18 kJ/kg.K and density 1,000 kg/m3, steady state, all compressor input to the condenser, no heat recovery, 30 kW additional auxiliaries."
+ },
+ "project": {
+  "location": {
+   "city": "Reference",
+   "country": "",
+   "design_db_c": 37.0,
+   "design_wb_c": 28.0
+  }
+ },
+ "brands": {
+  "equipment": "reference"
+ },
+ "loads": {
+  "mode": "peak",
+  "peak_kw": 1000.0,
+  "diversity": 1.0,
+  "ahus": [
+   {
+    "id": "AHU-1",
+    "share": 0.5,
+    "oa_fraction": 0.15,
+    "room_c": 24.0,
+    "room_rh": 0.55,
+    "branch_m": 15.0,
+    "hourly_kw": null
+   },
+   {
+    "id": "AHU-2",
+    "share": 0.5,
+    "oa_fraction": 0.15,
+    "room_c": 24.0,
+    "room_rh": 0.55,
+    "branch_m": 15.0,
+    "hourly_kw": null
+   }
+  ]
+ },
+ "plant": {
+  "chiller_type": "vapor_compression",
+  "cooling": "water",
+  "compressor": "centrifugal",
+  "topology": "variable_primary",
+  "n_duty": 1,
+  "redundancy": "N",
+  "sizing_margin": 0.0,
+  "chws_c": 7.0,
+  "chwr_c": 12.0,
+  "cws_c": 31.0,
+  "cwr_c": 36.0,
+  "fluid": "water_fixed",
+  "glycol_fraction": 0.0,
+  "heat_recovery": false,
+  "heat_recovery_fraction": 0.0
+ },
+ "piping": {
+  "index_run_m": 120,
+  "static_height_m": 30
+ },
+ "simulation": {
+  "weather": {
+   "kind": "constant",
+   "constant_db_c": 37.0,
+   "constant_wb_c": 28.0
+  },
+  "timestep_min": 60,
+  "auxiliary_override_kw": 30.0,
+  "load_profile": "constant"
+ }
+}

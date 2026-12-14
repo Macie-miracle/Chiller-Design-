@@ -13,7 +13,15 @@ type Ctx = {
   explain: (key: string | null) => void; explaining: string | null;
   flash: Set<string>;
   info: any; refreshInfo: () => Promise<void>;
+  acceptState: (s: State) => void;
+  // simulation
+  runs: Record<string, any>; runSim: (mode: string, opts?: object) => Promise<any>; simBusy: string;
+  selected: Sel | null; select: (s: Sel | null) => void;
+  layers: Set<string>; toggleLayer: (l: string) => void;
+  simT: number; setSimT: (i: number) => void;
 };
+
+export type Sel = { kind: "pipe" | "component"; id: string };
 
 const C = createContext<Ctx>(null as unknown as Ctx);
 export const useApp = () => useContext(C);
@@ -21,6 +29,8 @@ export const useApp = () => useContext(C);
 export function get(obj: any, path: string): any {
   return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
 }
+
+export const sessionId = { current: "" };
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State | null>(null);
@@ -34,9 +44,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const queue = useRef<{ path: string; value: unknown }[]>([]);
   const timer = useRef<number | undefined>(undefined);
   const sid = useRef<string>("");
+  const [runs, setRuns] = useState<Record<string, any>>({});
+  const [simBusy, setSimBusy] = useState("");
+  const [selected, select] = useState<Sel | null>(null);
+  const [layers, setLayers] = useState<Set<string>>(new Set(["fluid"]));
+  const [simT, setSimT] = useState(0);
 
   const accept = (s: State) => {
+    if (sid.current && sid.current !== s.session) setRuns({});
     sid.current = s.session;
+    sessionId.current = s.session;
     setState(s);
     setMs(lastMs);
     setError("");
@@ -63,6 +80,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const patches = queue.current;
     queue.current = [];
     if (!patches.length || !sid.current) return;
+    // results of earlier runs no longer describe the design: clear them so nothing stale is shown
+    if (patches.some((p) => !/^(layout|meta)\./.test(p.path))) setRuns({});
     setBusy(true);
     try { accept(await engine.patch(sid.current, patches, note)); } catch (e) { setError(String((e as Error).message)); }
     setBusy(false);
@@ -86,10 +105,29 @@ export function AppProvider({ children }: { children: ReactNode }) {
     refreshInfo().then(() => load(saved)).catch((e) => { setError(String(e.message)); setBusy(false); });
   }, [load, refreshInfo]);
 
+  const runSim = useCallback(async (mode: string, opts: object = {}) => {
+    if (!sid.current) return null;
+    setSimBusy(mode);
+    try {
+      const r = await engine.simulate(sid.current, mode, opts);
+      setRuns((x) => ({ ...x, [mode]: r }));
+      if (mode === "dynamic") setSimT(0);
+      setError("");
+      return r;
+    } catch (e) { setError(String((e as Error).message)); return null; } finally { setSimBusy(""); }
+  }, []);
+
+  const toggleLayer = useCallback((l: string) => setLayers((s) => {
+    const n = new Set(s);
+    if (n.has(l)) n.delete(l); else n.add(l);
+    return n;
+  }), []);
+
   const prefs: UnitPrefs = state?.model?.project?.units ?? { system: "SI", capacity: "TR" };
   return (
     <C.Provider value={{ state, busy, error, ms, prefs, expert, setExpert, update, updateMany, load, loadSample,
-      explain, explaining, flash, info, refreshInfo }}>
+      explain, explaining, flash, info, refreshInfo, acceptState: accept, runs, runSim, simBusy, selected, select,
+      layers, toggleLayer, simT, setSimT }}>
       {children}
     </C.Provider>
   );

@@ -56,4 +56,13 @@ export const engine = {
   importLibrary: (pkg: object) => call<{ loaded: number; errors: string[] }>("import_library", pkg),
   addBrand: (name: string) => call<{ id: string; name: string }>("add_brand", name),
   boqXlsx: (sid: string) => call<string>("boq_xlsx_b64", sid),
+  simulate: (sid: string, mode: string, opts: object = {}) => call<any>("simulate", sid, mode, opts),
+  cfdImport: (sid: string, result: object) => call<{ validation: any; state: State | null }>("cfd_import", sid, result),
+  cfdClear: (sid: string) => call<State>("cfd_clear", sid),
+  weatherImport: (sid: string, epw: string) => call<State>("weather_import", sid, epw),
+  simPresets: () => call<any[]>("sim_presets"),
+  simCompare: (sid: string, alternatives: object[], timestep = 60) => call<any>("sim_compare", sid, alternatives, timestep),
+  verify: (sid: string) => call<any>("verify", sid),
+  calcNotes: (sid: string, fmt = "html") => call<string>("calc_notes", sid, fmt),
+  annualCsv: (sid: string) => call<string>("annual_csv", sid),
 };

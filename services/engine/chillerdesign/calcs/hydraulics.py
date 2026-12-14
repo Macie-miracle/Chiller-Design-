@@ -43,20 +43,9 @@ def size_all(topo: dict, props: dict, piping: dict, cache: dict | None = None) -
     return out, traces, warns
 
 
-def circuits(plant: dict, n_total: int) -> dict[str, list[str]]:
-    """Pipes on each pump's index path (through chiller/pump no. 1 and the full mains)."""
-    if plant["topology"] == "primary_secondary":
-        c = {
-            "chw_primary": ["P-HDR-PR", "P-PCHWP1-S", "P-CH1-EI", "P-CH1-EO", "P-HDR-PSUP"],
-            "chw_secondary": ["P-HDR-PSUP", "P-SCHWP1-S", "P-SCHWP1-D", "P-HDR-SD", "P-CHWS-MAIN", "P-CHWR-MAIN"],
-        }
-    else:
-        c = {"chw": ["P-HDR-PS", "P-CHWP1-S", "P-CHWP1-D", "P-HDR-PD", "P-CH1-EI", "P-CH1-EO", "P-HDR-CHWS",
-                     "P-CHWS-MAIN", "P-CHWR-MAIN"]}
-    if plant["cooling"] == "water":
-        c["cw"] = ["P-HDR-CWS", "P-CWP1-S", "P-CH1-CI", "P-CH1-CO", "P-HDR-CWR", "P-CWR-MAIN", "P-CT1-I",
-                   "P-CT1-O", "P-CWS-MAIN"]
-    return c
+def circuits(topo: dict) -> dict[str, list[str]]:
+    """Pipes on each pump's index path (built by the topology: chiller/pump no. 1, full mains, last AHU)."""
+    return topo["index"]
 
 
 def circuit_head(name: str, pipe_ids: list[str], sized: dict, extras: list[tuple[str, float, str]], rho: float,

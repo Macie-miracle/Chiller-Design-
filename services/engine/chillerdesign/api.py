@@ -11,7 +11,7 @@ from .options import generate
 from .session import Session
 
 SESSIONS: dict[str, Session] = {}
-SAMPLES = ["office", "hospital", "data_center"]
+SAMPLES = ["office", "hospital", "data_center", "reference"]
 
 
 def _jsonable(x):
@@ -98,3 +98,155 @@ def compare_brands(sid: str) -> list[dict]:
                                "in this brand's loaded catalog.")
         rows.append(row)
     return _jsonable(rows)
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 3: simulation
+# ---------------------------------------------------------------------------------------------
+
+SIM_MODES = ["design_point", "hydraulic", "annual", "dynamic", "refrigerant", "cfd"]
+
+
+def simulate(sid: str, mode: str, opts: dict | None = None) -> dict:
+    """Run one simulation mode on the session's current model and keep the record for the calc notes."""
+    from .sim import cfd, dynamic, hydraulic, refrigerant, runs
+
+    opts = opts or {}
+    s = SESSIONS[sid]
+    m, d = s.model, s.result["data"]
+    if mode == "design_point":
+        rec = runs.design_point(m, d)
+    elif mode == "hydraulic":
+        lf = opts.get("load_frac", 1.0)
+        valves = opts.get("valves") or None
+        res = hydraulic.summary(m, d, valves=valves, load_frac=None if opts.get("valves_open") else lf)
+        warns = list(res["chw"]["warnings"]) + list((res["cw"] or {}).get("warnings", []))
+        res["converged"] = res["chw"]["converged"] and (res["cw"] is None or res["cw"]["converged"])
+        res["load_frac"] = lf
+        rec = runs.record(m, d, "hydraulic", res, warns)
+    elif mode == "annual":
+        pc = hydraulic.pump_power_curve(m, d, 6) if opts.get("network_pumps", True) and \
+            m["plant"]["topology"] != "constant_primary" else None
+        rec = runs.annual(m, d, hours=opts.get("hours"), timestep_min=opts.get("timestep_min"), pump_curve=pc)
+        rec["results"]["pump_curve"] = pc
+    elif mode == "dynamic":
+        rec = dynamic.simulate(m, d)
+    elif mode == "refrigerant":
+        op = None
+        if s.runs.get("design_point"):
+            op = s.runs["design_point"]["results"]["operating_point"]
+        r = refrigerant.cycle(m, d, t_cond_lvg_c=(op or {}).get("t_cw_out_c"))
+        rec = runs.record(m, d, "refrigerant", r, [] if r["valid"] else [r.get("reason", "")])
+        rec["converged"] = r["valid"]
+    elif mode == "cfd":
+        c = cfd.case(m, d)
+        res = {"case": c, "result": (m["simulation"].get("cfd") or {}).get("result"), "converged": True}
+        rec = runs.record(m, d, "cfd", res, [] if c.get("valid") else [c.get("reason", "")])
+    else:
+        raise ValueError(f"unknown simulation mode {mode}; use one of {SIM_MODES}")
+    s.runs[mode] = rec
+    return _jsonable(rec)
+
+
+def cfd_import(sid: str, result: dict) -> dict:
+    """Validate a CFD solver result against the current case; store it only when valid."""
+    from .sim import cfd
+
+    s = SESSIONS[sid]
+    v = cfd.validate_result(s.model, s.result["data"], result)
+    if not v["valid"]:
+        return _jsonable({"validation": v, "state": None})
+    cur = dict(s.model["simulation"].get("cfd") or {})
+    cur["result"] = v
+    st = s.apply([{"path": "simulation.cfd", "value": cur}], note="Imported CFD result")
+    st["session"] = sid
+    return _jsonable({"validation": v, "state": st})
+
+
+def cfd_clear(sid: str) -> dict:
+    s = SESSIONS[sid]
+    cur = dict(s.model["simulation"].get("cfd") or {})
+    cur["result"] = None
+    st = s.apply([{"path": "simulation.cfd", "value": cur}], note="Removed CFD result")
+    st["session"] = sid
+    return _jsonable(st)
+
+
+def weather_import(sid: str, epw_text: str) -> dict:
+    from .weather import parse_epw
+
+    w = parse_epw(epw_text)
+    s = SESSIONS[sid]
+    st = s.apply([{"path": "simulation.weather", "value": {"kind": "epw", "data": w, "constant_db_c": None,
+                                                          "constant_wb_c": None}}], note=f"Weather file: {w['source']}")
+    st["session"] = sid
+    return _jsonable(st)
+
+
+def sim_presets() -> list[dict]:
+    from .sim.scenarios import PRESETS
+
+    return _jsonable(PRESETS)
+
+
+def sim_compare(sid: str, alternatives: list[dict], timestep_min: int = 60) -> dict:
+    from .sim import scenarios
+
+    return _jsonable(scenarios.compare(SESSIONS[sid].model, alternatives, timestep_min))
+
+
+def verify(sid: str | None = None) -> dict:
+    """Reference-plant acceptance and the three scenarios; with a session, the current model is checked too."""
+    from .sim import verify as V
+
+    out = V.run_all()
+    if sid and sid in SESSIONS:
+        m = SESSIONS[sid].model
+        if (m["brands"].get("equipment") == "reference"):
+            out["current_model"] = V.reference_checks(m)
+        SESSIONS[sid].verification = out
+    return _jsonable(out)
+
+
+def calc_notes(sid: str, fmt: str = "html") -> str:
+    from . import calcnotes
+
+    s = SESSIONS[sid]
+    ver = s.verification
+    if ver and ver.get("current_model"):
+        ver = dict(ver, reference=ver["current_model"])
+    doc = calcnotes.build(s.model, s.result, s.runs, ver)
+    return calcnotes.word(doc) if fmt == "doc" else doc
+
+
+def annual_csv(sid: str) -> str:
+    """Every time step of the annual run (configured step) as CSV."""
+    from .sim import profiles
+    from .sim.plant import context, operate
+
+    s = SESSIONS[sid]
+    model, data = s.model, s.result["data"]
+    ts = int(model["simulation"].get("timestep_min") or 60)
+    wx = profiles.weather_year(model)
+    per, _ = profiles.ahu_loads(model, data["loads"]["peak_kw"], wx)
+    ids = list(per)
+    tot = [sum(per[a][h] for a in ids) for h in range(8760)]
+    k = max(1, 60 // ts)
+    load = profiles.steps(tot, ts)
+    dbs = profiles.steps(wx["dry_bulb_c"], ts)
+    wbs = profiles.steps(wx["wet_bulb_c"], ts)
+    ctx = context(model, data)
+    lines = ["step,hour,load_kw,delivered_kw,unmet_kw,chillers_on,chiller_kw,chw_pump_kw,cw_pump_kw,fan_kw,plant_kw,"
+             "db_c,wb_c,t_cw_in_c,plant_cop"]
+    cache: dict = {}
+    for i, q in enumerate(load):
+        key = (round(q, 1), round(dbs[i], 1), round(wbs[i], 2))
+        r = cache.get(key) or operate(ctx, q, dbs[i], wbs[i])
+        cache[key] = r
+        pk = r["plant_kw"] if q > 0 else 0.0
+        tcw = "" if r["t_cw_in_c"] is None else f"{r['t_cw_in_c']:.2f}"
+        cop = r["delivered_kw"] / pk if pk else 0.0
+        lines.append(f"{i},{i / k:.3f},{q:.2f},{r['delivered_kw']:.2f},{r['unmet_kw']:.2f},{r['n_on']},"
+                     f"{r['chiller_kw']:.2f},{r['chw_pump_kw']:.2f},{r['cw_pump_kw']:.2f},{r['fan_kw']:.2f},{pk:.2f},"
+                     f"{dbs[i]:.2f},{wbs[i]:.2f},{tcw},{cop:.3f}")
+    return "\n".join(lines) + "\n"

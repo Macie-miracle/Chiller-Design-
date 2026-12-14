@@ -9,17 +9,30 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-try:  # pragma: no cover - availability depends on the runtime
-    import CoolProp.CoolProp as _CP
+_CP = None
+HAVE_COOLPROP = False
 
-    HAVE_COOLPROP = True
-except Exception:  # pragma: no cover
-    _CP = None
-    HAVE_COOLPROP = False
+
+def coolprop():
+    """Return the CoolProp module if available (checked again until found; the browser loads it late)."""
+    global _CP, HAVE_COOLPROP
+    if _CP is None:
+        try:  # pragma: no cover - availability depends on the runtime
+            import CoolProp.CoolProp as cp_mod
+
+            _CP = cp_mod
+            HAVE_COOLPROP = True
+        except Exception:  # pragma: no cover
+            return None
+    return _CP
+
+
+coolprop()
 
 SYSTEM_PRESSURE_PA = 300_000.0  # nominal static pressure for property lookups
 
-GLYCOLS = {"water": None, "ethylene_glycol": "MEG", "propylene_glycol": "MPG"}
+GLYCOLS = {"water": None, "water_fixed": None, "ethylene_glycol": "MEG", "propylene_glycol": "MPG"}
+FIXED_WATER = {"density": 1000.0, "cp": 4180.0}  # reference-test water (rho 1,000 kg/m3, cp 4.18 kJ/kg.K)
 
 
 @dataclass
@@ -66,9 +79,13 @@ def properties(t_c: float, fluid: str = "water", concentration: float = 0.0) -> 
     """
     if fluid not in GLYCOLS:
         raise ValueError(f"Unknown fluid '{fluid}'")
+    if fluid == "water_fixed":
+        mu = _water_correlations(t_c).viscosity
+        return FluidProps(FIXED_WATER["density"], mu, FIXED_WATER["cp"],
+                          "Fixed-property water: rho 1,000 kg/m3, cp 4.18 kJ/kg.K (viscosity from Vogel)")
     if fluid != "water" and concentration > 0:
-        if not HAVE_COOLPROP:
-            raise RuntimeError("Glycol mixtures need CoolProp, which is not available in this runtime")
+        if coolprop() is None:
+            raise RuntimeError("Glycol mixtures need CoolProp, which is still loading or not available")
         name = f"INCOMP::{GLYCOLS[fluid]}[{concentration:.3f}]"
         tk = t_c + 273.15
         p = SYSTEM_PRESSURE_PA
@@ -78,7 +95,7 @@ def properties(t_c: float, fluid: str = "water", concentration: float = 0.0) -> 
             _CP.PropsSI("C", "T", tk, "P", p, name),
             f"CoolProp {name}",
         )
-    if HAVE_COOLPROP:
+    if coolprop() is not None:
         tk = t_c + 273.15
         p = SYSTEM_PRESSURE_PA
         return FluidProps(
@@ -99,7 +116,7 @@ def latent_heat_evaporation(t_c: float) -> float:
 
     h_fg ~ 2,501 kJ/kg at 0 degC falling about 2.37 kJ/kg per K.
     """
-    if HAVE_COOLPROP:
+    if coolprop() is not None:
         tk = t_c + 273.15
         return _CP.PropsSI("H", "T", tk, "Q", 1, "Water") - _CP.PropsSI("H", "T", tk, "Q", 0, "Water")
     return (2501.0 - 2.361 * t_c) * 1000.0

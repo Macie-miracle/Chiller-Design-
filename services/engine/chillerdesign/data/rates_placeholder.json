@@ -724,6 +724,89 @@
   "testing_commissioning_pct": {
    "unit": "%",
    "value": 2.5
+  },
+  "chiller_water_absorption_single_per_tr": {
+   "unit": "TR",
+   "supply": 520,
+   "install": 70
+  },
+  "chiller_water_absorption_double_per_tr": {
+   "unit": "TR",
+   "supply": 640,
+   "install": 80
+  },
+  "three_way_valve_each": {
+   "unit": "no",
+   "by_dn": {
+    "25": {
+     "supply": 162,
+     "install": 27
+    },
+    "32": {
+     "supply": 198,
+     "install": 33
+    },
+    "40": {
+     "supply": 234,
+     "install": 39
+    },
+    "50": {
+     "supply": 288,
+     "install": 48
+    },
+    "65": {
+     "supply": 378,
+     "install": 63
+    },
+    "80": {
+     "supply": 468,
+     "install": 78
+    },
+    "100": {
+     "supply": 630,
+     "install": 105
+    },
+    "125": {
+     "supply": 828,
+     "install": 138
+    },
+    "150": {
+     "supply": 1035,
+     "install": 172
+    },
+    "200": {
+     "supply": 1530,
+     "install": 255
+    },
+    "250": {
+     "supply": 2160,
+     "install": 360
+    },
+    "300": {
+     "supply": 2790,
+     "install": 465
+    },
+    "350": {
+     "supply": 3330,
+     "install": 555
+    },
+    "400": {
+     "supply": 4050,
+     "install": 675
+    },
+    "450": {
+     "supply": 4860,
+     "install": 810
+    },
+    "500": {
+     "supply": 5670,
+     "install": 945
+    },
+    "600": {
+     "supply": 7380,
+     "install": 1230
+    }
+   }
   }
  }
 }
