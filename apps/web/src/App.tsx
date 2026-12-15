@@ -3,7 +3,7 @@ import { Explain } from "./components/Explain";
 import { Schematic } from "./components/Schematic";
 import { V } from "./components/Value";
 import { Warnings } from "./components/Warnings";
-import { mode } from "./engine/client";
+import { engine, mode } from "./engine/client";
 import { useApp } from "./store";
 import { BoqTab } from "./tabs/BoqTab";
 import { BrandTab, ProjectTab } from "./tabs/BrandTab";
@@ -12,6 +12,7 @@ import { LoadsTab } from "./tabs/LoadsTab";
 import { PlantTab } from "./tabs/PlantTab";
 import { ControlsTab } from "./tabs/ControlsTab";
 import { DrawingsTab } from "./tabs/DrawingsTab";
+import { RevisionsTab } from "./tabs/RevisionsTab";
 import { NotesTab } from "./tabs/NotesTab";
 import { SimTab } from "./tabs/SimTab";
 import { money } from "./units";
@@ -19,6 +20,7 @@ import { money } from "./units";
 const TABS = [
   ["brand", "Brand"], ["project", "Project"], ["loads", "Loads"], ["plant", "Plant"], ["calcs", "Calculations"],
   ["sim", "Simulation"], ["controls", "Controls"], ["drawings", "Drawings"], ["notes", "Calc Notes"], ["boq", "BOQ"],
+  ["revisions", "Revisions"],
 ] as const;
 const LATER: Record<string, string> = {};
 
@@ -42,7 +44,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <div className="brand-mark"><b>ChillerDesign</b> <span className="muted small">v{info?.version} · Phase 4 · drawings</span></div>
+        <div className="brand-mark"><b>ChillerDesign</b> <span className="muted small">v{info?.version} · Phase 5 · controls and revisions</span></div>
         <input type="text" className="proj-name" defaultValue={state.model.meta.name} key={state.model.meta.name}
           onBlur={(e) => e.target.value !== state.model.meta.name && update("meta.name", e.target.value)} aria-label="Project name" />
         <div className="top-tools">
@@ -57,8 +59,9 @@ export default function App() {
             <option value="data_center">Sample: data centre</option>
             <option value="reference">Reference plant (1,000 kW acceptance test)</option>
           </select>
-          <button className="small" onClick={() => {
-            const blob = new Blob([JSON.stringify(state.model, null, 1)], { type: "application/json" });
+          <button className="small" onClick={async () => {
+            const project = await engine.exportProject(state.session);  // model + revisions + change log
+            const blob = new Blob([JSON.stringify(project, null, 1)], { type: "application/json" });
             const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${state.model.meta.name}.chiller.json`; a.click();
           }}>Save file</button>
           <label className="small file-btn">Open file<input type="file" accept=".json" hidden onChange={async (e) => {
@@ -68,7 +71,7 @@ export default function App() {
             try {
               const m = JSON.parse(await f.text());
               if (m.manifest && m.chillers) { alert("This is an equipment catalog. Import it in the Brand tab."); return; }
-              if (!m.plant && !m.meta) { alert("This file is not a ChillerDesign project."); return; }
+              if (m.format !== "chillerdesign-project" && !m.plant && !m.meta) { alert("This file is not a ChillerDesign project."); return; }
               load(m);
             } catch { alert("Could not read this file as JSON."); }
           }} /></label>
@@ -100,7 +103,7 @@ export default function App() {
       </div>
       {error && <div className="note error">{error}</div>}
 
-      <main className={`main ${tab === "sim" || tab === "notes" || tab === "drawings" ? "wide-panel" : ""}`}>
+      <main className={`main ${["sim", "notes", "drawings", "controls", "revisions"].includes(tab) ? "wide-panel" : ""}`}>
         <section className="panel">
           <nav className="tabs" role="tablist">
             {TABS.map(([id, label]) => (
@@ -120,6 +123,7 @@ export default function App() {
             {tab === "controls" && <ControlsTab />}
             {tab === "notes" && <NotesTab />}
             {tab === "drawings" && <DrawingsTab />}
+            {tab === "revisions" && <RevisionsTab />}
             {LATER[tab] && (
               <div className="card"><h3>{TABS.find((t) => t[0] === tab)?.[1]}</h3>
                 <p>This tab arrives in {LATER[tab]}: 2D drawings and the 3D plant-room layout will use the same equipment IDs and

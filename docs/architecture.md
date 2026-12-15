@@ -13,8 +13,8 @@ fluids ─┐
 loads ── chillers ── flows ── topology ── pipes ── hydraulics ── pumps ─┐
                           └── tower ───────────────────────── aux ──────┤
                                                     energy ── boq ── lcc
-                                               controls_est ─┘
-topology ── instruments   (field devices for the control schematic and, in Phase 5, the points list)
+                                                   controls ─┘
+topology ── instruments ── controls   (field devices -> points list, alarms, controllers, sequences)
 ```
 
 Drawings are built on demand from the same results (`chillerdesign/drawings/`, see [drawings.md](drawings.md)); the
@@ -40,4 +40,6 @@ The engine is pure Python (CoolProp is used when installed). The same code runs:
 ## Change log and revisions
 
 `session.py` records every patch with old/new values and the BOQ total before and after. Named revisions freeze the
-inputs and BOQ; `compare()` returns the input differences and a line-by-line quantity and cost difference.
+inputs, the BOQ, key results and the equipment list; `compare()` returns the input changes grouped by tab, key result
+deltas, equipment added/removed/changed and the BOQ difference by section and line. `export()` / `from_file()` save and
+open a project file with the model, revisions and change log (see [controls.md](controls.md#revisions)).

@@ -130,6 +130,19 @@ def build(model: dict, result: dict, runs: dict | None = None, verification: dic
                    [[k, tp[k]["service"], tp[k]["from"], tp[k]["to"], tp[k]["flow_m3s"] * 1000, tp[k]["length_m"], v["dn"],
                      v["velocity"], v["dpdl"], v["dp_total"] / 1000] for k, v in d["pipes"].items()],
                    {4, 5, 6, 7, 8, 9}))
+    # 3b controls summary (Phase 5)
+    c = d.get("controls")
+    if c:
+        sm, sz = c["summary"], c["controllers"]
+        h.append("<h3 style='font-size:12pt'>Controls</h3>")
+        h.append(table(["Item", "Value"], [
+            ["Points", f"{sm['total']} ({sm['hardwired_total']} hardwired: AI {sm['hardwired']['AI']}, AO {sm['hardwired']['AO']}, "
+                       f"BI {sm['hardwired']['BI']}, BO {sm['hardwired']['BO']}; {sm['integration']} over BACnet; "
+                       f"{sm['software']} software)"],
+            ["Controllers", f"{sz['controllers']} plant controller(s) + {sz['modules']} I/O module(s); {sz['basis']}"],
+            ["Sequences", ", ".join(x["title"] for x in c["sequences"])],
+            ["Alarms", f"{len(c['alarms'])} (see the controls document)"],
+        ]))
     # 4 simulation runs
     h.append("<h2>4. Simulation runs</h2>")
     if not runs:
@@ -149,7 +162,7 @@ def build(model: dict, result: dict, runs: dict | None = None, verification: dic
                  + "</ul>")
     h.append("<ul><li>Concept and design-development tool; final selections need manufacturer data and a "
              "detailed design check.</li><li>Fitting counts per branch and equipment pressure drops are "
-             "GENERIC_SAMPLE assumptions until the drawings phase routes the pipes.</li></ul>")
+             "GENERIC_SAMPLE assumptions until the pipes are routed in a detailed layout.</li></ul>")
     return f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>{e(meta['name'])} calculation notes</title>" \
            f"<style>{CSS}</style></head><body>{''.join(h)}</body></html>"
 

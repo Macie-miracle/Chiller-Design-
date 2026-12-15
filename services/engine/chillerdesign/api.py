@@ -30,8 +30,9 @@ def sample(name: str) -> dict:
 
 
 def open_project(model: dict | None = None, sid: str | None = None) -> dict:
+    """Open a model, or a saved project file (model + revisions + change log)."""
     sid = sid or uuid.uuid4().hex[:12]
-    SESSIONS[sid] = Session(model)
+    SESSIONS[sid] = Session.from_file(model) if model else Session(None)
     st = SESSIONS[sid].state()
     st["session"] = sid
     return _jsonable(st)
@@ -41,6 +42,37 @@ def patch(sid: str, patches: list[dict], note: str = "") -> dict:
     st = SESSIONS[sid].apply(patches, note=note)
     st["session"] = sid
     return _jsonable(st)
+
+
+# Revision history replayed when a sample opens, so the Revisions tab has something to compare.
+SAMPLE_HISTORY = {
+    "office": [("Rev A", "Concept design", []),
+               ("Rev B", "CHW delta-T raised from 5.5 to 7 K (CHWR 13.7 degC)", [{"path": "plant.chwr_c", "value": 13.7}])],
+    "hospital": [("Rev A", "Concept: primary-secondary pumping", []),
+                 ("Rev B", "Variable primary pumping instead of primary-secondary",
+                  [{"path": "plant.topology", "value": "variable_primary"}])],
+    "data_center": [("Rev A", "Concept: 2 + 1 chillers", []),
+                    ("Rev B", "Third duty chiller (3 + 1) for concurrent maintainability",
+                     [{"path": "plant.n_duty", "value": 3}])],
+}
+
+
+def open_sample(name: str) -> dict:
+    """Open a sample project with its revision history (each revision saved after its changes)."""
+    st = open_project(sample(name))
+    s = SESSIONS[st["session"]]
+    for label, desc, patches in SAMPLE_HISTORY.get(name, []):
+        if patches:
+            s.apply(patches, note=desc)
+        s.save_revision(label, desc)
+    out = s.state()
+    out["session"] = st["session"]
+    return _jsonable(out)
+
+
+def export_project(sid: str) -> dict:
+    """Project file: model, saved revisions (with their BOQs) and the change log."""
+    return _jsonable(SESSIONS[sid].export())
 
 
 def options(sid: str) -> list[dict]:
@@ -317,3 +349,31 @@ def model_ifc(sid: str) -> str:
 
     s = SESSIONS[sid]
     return build(s.model, s.result["data"], __version__)
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 5: controls
+# ---------------------------------------------------------------------------------------------
+
+def controls_doc(sid: str, fmt: str = "html") -> str:
+    """Sequences of operation, points list, alarms and controller sizing as one document."""
+    from . import calcnotes
+    from .controls.sequences import as_html
+
+    s = SESSIONS[sid]
+    c = s.result["data"]["controls"]
+    doc = as_html(s.model, c["sequences"], c)
+    return calcnotes.word(doc) if fmt == "doc" else doc
+
+
+def points_csv(sid: str) -> str:
+    import csv
+    import io
+
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["point", "group", "tag", "name", "description", "type", "bacnet_object", "units", "io", "trend"])
+    for p in SESSIONS[sid].result["data"]["controls"]["points"]:
+        w.writerow([p["point"], p["group"], p["tag"], p["name"], p["desc"], p["type"], p["object"], p["units"],
+                    p["io"], p["trend"]])
+    return buf.getvalue()

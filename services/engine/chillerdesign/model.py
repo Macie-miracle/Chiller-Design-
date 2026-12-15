@@ -89,6 +89,9 @@ def default_model() -> dict:
             "chiller_ramp_pct_per_min": 10.0,
             "sensor_tau_s": 30.0, "valve_stroke_s": 60.0, "valve_characteristic": "equal_percentage",
             "supply_air_c": 13.0, "use_standby": False,
+            # Phase 5: plant reset (trim and respond). Used by the sequences of operation.
+            "chws_reset_k": 2.0,  # CHW supply setpoint may rise this much above the setpoint at low demand
+            "dp_reset_min_frac": 0.5,  # lowest loop DP setpoint as a fraction of the full-demand value
         },
         "simulation": {
             "weather": {"kind": "synthetic", "data": None, "constant_db_c": None, "constant_wb_c": None},
