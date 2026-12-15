@@ -19,8 +19,6 @@ function download(b64: string, name: string) {
 export function BoqTab() {
   const { state, update, flash } = useApp();
   const [exporting, setExporting] = useState(false);
-  const [cmp, setCmp] = useState<any>(null);
-  const [label, setLabel] = useState("");
   if (!state) return null;
   const b = state.results.data.boq;
   const cur = b.currency;
@@ -32,7 +30,6 @@ export function BoqTab() {
     update(`costs.rate_overrides.${key}`, { supply: l.supply_rate * ratio || v, install: l.install_rate * ratio });
   };
   const editable = (l: any) => !["chillers", "pumps", "towers", "tc"].includes(l.section) && l.key !== "pump" && l.key !== "tower_cell";
-  const revs = state.revisions;
   return (
     <>
       <Section title="Bill of Quantities" aside={
@@ -73,29 +70,8 @@ export function BoqTab() {
         {Object.keys(overrides).length > 0 && <button className="link" onClick={() => update("costs.rate_overrides", {})}>Reset my rates</button>}
       </Section>
 
-      <Section title="Revisions and change log">
-        <div className="row-inline">
-          <input type="text" placeholder="Revision label, e.g. Rev A" value={label} onChange={(e) => setLabel(e.target.value)} />
-          <button onClick={async () => { if (!label) return; await engine.saveRevision(state.session, label); setLabel(""); update("meta.notes", state.model.meta.notes || ""); }}>Save revision</button>
-        </div>
-        {revs.length > 0 && (
-          <div className="row-inline">
-            <span className="small">Compare</span>
-            {revs.map((r) => <button key={r.label} className="small" onClick={async () => setCmp({ label: r.label, ...(await engine.compare(state.session, r.label)) })}>{r.label} → now</button>)}
-          </div>
-        )}
-        {cmp && (
-          <div className="card inner">
-            <h4>{cmp.label} → current: {cmp.boq.total_diff >= 0 ? "+" : ""}{money(cmp.boq.total_diff, cur)}</h4>
-            <ul className="small">{cmp.inputs.map((c: any) => <li key={c.path} className="mono">{c.path}: {JSON.stringify(c.old)} → {JSON.stringify(c.new)}</li>)}</ul>
-            <table className="grid small">
-              <thead><tr><th>Item</th><th className="num">Qty change</th><th className="num">Cost change</th></tr></thead>
-              <tbody>{cmp.boq.rows.slice(0, 40).map((r: any, i: number) => (
-                <tr key={i}><td>{r.description}</td><td className="num">{fmt(r.qty_diff, 1)}</td><td className="num">{money(r.amount_diff, cur)}</td></tr>
-              ))}</tbody>
-            </table>
-          </div>
-        )}
+      <Section title="Change log">
+        <p className="muted small">Every edit with its BOQ cost difference. Save revisions and compare them in the Revisions tab.</p>
         <table className="grid small">
           <thead><tr><th>Time</th><th>Change</th><th className="num">BOQ change</th></tr></thead>
           <tbody>

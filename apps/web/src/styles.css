@@ -176,3 +176,29 @@ tr.stage_up td, tr.start td { font-weight: 600; }
   .canvas { min-height: 520px; }
   .palette { max-width: 100%; }
 }
+
+/* Phase 4: drawings */
+.sheet-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 8px 0; }
+.sheet-list button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 6px 8px; }
+.sheet-list button span { font-size: 11px; color: var(--muted); }
+.sheet-list button.on { border-color: var(--accent); background: var(--accent-soft); }
+.drawing-view { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.drawing-view img { display: block; max-width: none; }
+.layer-list { columns: 2; padding-left: 16px; margin: 4px 0; }
+.layer-list li { break-inside: avoid; margin-bottom: 2px; }
+
+/* Phase 5: controls and revisions */
+.stat-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-row > div { display: flex; flex-direction: column; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; min-width: 90px; }
+.stat-row b { font-size: 16px; }
+.stat-row span { font-size: 11px; color: var(--muted); }
+.seq { border-top: 1px solid var(--line); }
+.seq:first-of-type { border-top: 0; }
+.seq-head { display: flex; justify-content: space-between; width: 100%; border: 0; background: none; padding: 7px 2px; font-weight: 600; text-align: left; }
+.seq-body ol { margin: 0 0 8px; padding-left: 20px; }
+.seq-body li { margin-bottom: 4px; }
+.points-wrap { max-height: 420px; overflow: auto; }
+.cmp-total { font-size: 18px; font-weight: 700; margin: 6px 0 4px; }
+.cmp-total.up { color: var(--err); }
+.cmp-total.down { color: var(--ok); }
+table.grid tr.chg td { background: var(--accent-soft); }

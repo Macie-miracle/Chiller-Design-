@@ -30,8 +30,9 @@ def sample(name: str) -> dict:
 
 
 def open_project(model: dict | None = None, sid: str | None = None) -> dict:
+    """Open a model, or a saved project file (model + revisions + change log)."""
     sid = sid or uuid.uuid4().hex[:12]
-    SESSIONS[sid] = Session(model)
+    SESSIONS[sid] = Session.from_file(model) if model else Session(None)
     st = SESSIONS[sid].state()
     st["session"] = sid
     return _jsonable(st)
@@ -41,6 +42,37 @@ def patch(sid: str, patches: list[dict], note: str = "") -> dict:
     st = SESSIONS[sid].apply(patches, note=note)
     st["session"] = sid
     return _jsonable(st)
+
+
+# Revision history replayed when a sample opens, so the Revisions tab has something to compare.
+SAMPLE_HISTORY = {
+    "office": [("Rev A", "Concept design", []),
+               ("Rev B", "CHW delta-T raised from 5.5 to 7 K (CHWR 13.7 degC)", [{"path": "plant.chwr_c", "value": 13.7}])],
+    "hospital": [("Rev A", "Concept: primary-secondary pumping", []),
+                 ("Rev B", "Variable primary pumping instead of primary-secondary",
+                  [{"path": "plant.topology", "value": "variable_primary"}])],
+    "data_center": [("Rev A", "Concept: 2 + 1 chillers", []),
+                    ("Rev B", "Third duty chiller (3 + 1) for concurrent maintainability",
+                     [{"path": "plant.n_duty", "value": 3}])],
+}
+
+
+def open_sample(name: str) -> dict:
+    """Open a sample project with its revision history (each revision saved after its changes)."""
+    st = open_project(sample(name))
+    s = SESSIONS[st["session"]]
+    for label, desc, patches in SAMPLE_HISTORY.get(name, []):
+        if patches:
+            s.apply(patches, note=desc)
+        s.save_revision(label, desc)
+    out = s.state()
+    out["session"] = st["session"]
+    return _jsonable(out)
+
+
+def export_project(sid: str) -> dict:
+    """Project file: model, saved revisions (with their BOQs) and the change log."""
+    return _jsonable(SESSIONS[sid].export())
 
 
 def options(sid: str) -> list[dict]:
@@ -250,3 +282,98 @@ def annual_csv(sid: str) -> str:
                      f"{r['chiller_kw']:.2f},{r['chw_pump_kw']:.2f},{r['cw_pump_kw']:.2f},{r['fan_kw']:.2f},{pk:.2f},"
                      f"{dbs[i]:.2f},{wbs[i]:.2f},{tcw},{cop:.3f}")
     return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 4: drawings
+# ---------------------------------------------------------------------------------------------
+
+def _sheets(sid: str, only: list[str] | None = None):
+    from .drawings import sheets
+
+    s = SESSIONS[sid]
+    revs = [{k: r[k] for k in ("label", "at", "description", "boq_total")} for r in s.revisions]
+    return sheets.build_all(s.model, s.result["data"], revs, __version__, only=only,
+                            devices=s.result["data"]["instruments"]["devices"])
+
+
+def drawings_index(sid: str) -> dict:
+    """Sheet list, sizes and the plant-room arrangement summary."""
+    from .drawings import plantroom, sheets
+    from .drawings.canvas import LAYERS, SHEETS
+
+    s = SESSIONS[sid]
+    lay = plantroom.layout(s.model, s.result["data"])
+    return _jsonable({"sheets": sheets.index(s.model, s.result["data"]), "sizes": list(SHEETS),
+                      "room": lay["room"], "roof": [i["tag"] for i in lay["roof"]],
+                      "layers": [{"name": k, "desc": v["desc"]} for k, v in LAYERS.items()]})
+
+
+def drawing_svg(sid: str, code: str) -> dict:
+    from .drawings.svg import sheet_svg
+
+    sh = _sheets(sid, [code])[0]
+    return {"number": sh.number, "title": sh.title, "scale": sh.scale, "size": sh.size, "svg": sheet_svg(sh),
+            "notes": sh.notes}
+
+
+def drawings_pdf_b64(sid: str, codes: list[str] | None = None) -> str:
+    from .drawings.pdf import document
+
+    s = SESSIONS[sid]
+    return base64.b64encode(document(_sheets(sid, codes or None), s.model["meta"]["name"] + " drawings",
+                                     (s.model.get("drawings") or {}).get("company") or "")).decode()
+
+
+def drawing_dxf(sid: str, code: str) -> str:
+    from .drawings.dxf import sheet_dxf
+
+    return sheet_dxf(_sheets(sid, [code])[0])
+
+
+def drawings_dxf_zip_b64(sid: str) -> str:
+    import io
+    import zipfile
+
+    from .drawings.dxf import sheet_dxf
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for sh in _sheets(sid):
+            z.writestr(f"{sh.number}.dxf", sheet_dxf(sh))
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def model_ifc(sid: str) -> str:
+    from .drawings.ifc import model_ifc as build
+
+    s = SESSIONS[sid]
+    return build(s.model, s.result["data"], __version__)
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 5: controls
+# ---------------------------------------------------------------------------------------------
+
+def controls_doc(sid: str, fmt: str = "html") -> str:
+    """Sequences of operation, points list, alarms and controller sizing as one document."""
+    from . import calcnotes
+    from .controls.sequences import as_html
+
+    s = SESSIONS[sid]
+    c = s.result["data"]["controls"]
+    doc = as_html(s.model, c["sequences"], c)
+    return calcnotes.word(doc) if fmt == "doc" else doc
+
+
+def points_csv(sid: str) -> str:
+    import csv
+    import io
+
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["point", "group", "tag", "name", "description", "type", "bacnet_object", "units", "io", "trend"])
+    for p in SESSIONS[sid].result["data"]["controls"]["points"]:
+        w.writerow([p["point"], p["group"], p["tag"], p["name"], p["desc"], p["type"], p["object"], p["units"],
+                    p["io"], p["trend"]])
+    return buf.getvalue()

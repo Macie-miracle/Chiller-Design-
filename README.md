@@ -16,9 +16,35 @@ sequences) are all generated from the same model and update automatically when a
 | --- | --- | --- |
 | 1 | Architecture, data model, dependency graph | Done ([plan](docs/architecture.md)) |
 | 2 | MVP: Brand tab, plant configurator, calculations, live BOQ | Done |
-| 3 | Simulation (design point, hydraulic network, annual, dynamic, refrigerant cycle, CFD import), calculation notes | **This release** |
-| 4 | CAD drawings (DXF/PDF/IFC), printing with title blocks | Planned |
-| 5 | Controls (Guideline 36 sequences, BACnet points), revision comparison UI | Planned |
+| 3 | Simulation (design point, hydraulic network, annual, dynamic, refrigerant cycle, CFD import), calculation notes | Done |
+| 4 | Drawings: flow schematic, plant room plan, riser, control schematic, schedules; PDF/DXF/SVG/IFC export with title blocks | Done |
+| 5 | Controls: sequences of operation, BACnet points list, alarms, controller sizing, controls BOQ; revision comparison | **This release** |
+
+### What Phase 5 adds
+
+- **Controls tab**: sequences of operation written for this plant (structure after the chilled-water plant
+  sequences of ASHRAE Guideline 36-2021, paraphrased), with every number taken from the Controls-tab values; a
+  BACnet points list (object types and instances, hardwired / integration / software, trends); an alarm list;
+  controller and I/O module sizing with 20 % spare. Export as HTML, Word or CSV. See [docs/controls.md](docs/controls.md).
+- **Controls BOQ** from the points list: controllers, modules, every field device, chiller BACnet interfaces, wiring
+  and engineering per point (replaces the Phase 2 concept estimate).
+- **Revisions tab**: save, then compare any two revisions (or a revision and the current design): input changes
+  grouped by tab, key results with % change, equipment added/removed/changed, BOQ by section and by line, CSV.
+- **Project file** keeps revisions and the change log; the three samples open with a revision history.
+
+### What Phase 4 adds
+
+- **Drawings tab** with five sheets generated from the live model: M-001 flow schematic, M-101 plant room plan (to a
+  standard scale), M-201 riser diagram, M-301 control schematic with tagged field devices, M-401 equipment schedules.
+  Change the design and every sheet follows. See [docs/drawings.md](docs/drawings.md).
+- **Exports**: PDF set at true paper size (A0-A4), DXF R12 per sheet or zipped (ISO 13567-style layers), SVG, and an
+  **IFC4 model** of the plant room and roof (typed equipment with property sets, validated with IfcOpenShell).
+- **Title block** with company, project number, drawn/checked/approved, status, sheet numbering prefix, and a
+  revision table printed from the saved revisions.
+- **Field-device list** (`controls/instruments.py`): temperature, flow and DP transmitters, flow switches, motorised
+  and control valves, drives and chiller interfaces, with their I/O. The control schematic uses it now; the Phase 5
+  points list will build on the same tags.
+- All pure Python with no new runtime dependencies, so it runs in the browser demo as well as on the server.
 
 ### What Phase 3 adds
 
@@ -65,7 +91,7 @@ sequences) are all generated from the same model and update automatically when a
 # Engine + API
 cd services/engine
 pip install -e ".[dev,server]"
-pytest -q                                # 73 tests: hand calculations, reference plant, scenarios
+pytest -q                                # 121 tests: calculations, reference plant, drawings, controls, revisions
 uvicorn chillerdesign.server:app --reload  # http://localhost:8000/docs
 
 # Web app (in-browser engine)
@@ -89,6 +115,8 @@ services/engine/          Python engine (pure Python; CoolProp optional) + FastA
   chillerdesign/options.py    option generator and ranking
   chillerdesign/sim/          equipment models, hydraulic network, annual/dynamic runs, refrigerant, CFD, verification
   chillerdesign/calcnotes.py  calculation notes (HTML / Word)
+  chillerdesign/drawings/     sheets, plant room arrangement, SVG / PDF / DXF / IFC writers
+  chillerdesign/controls/     field devices, BACnet points, alarms, controller sizing, sequences of operation
   chillerdesign/data/         GENERIC_SAMPLE library, placeholder rates, sample projects
 libraries/schema/         catalog import format
 docs/                     architecture and formula references

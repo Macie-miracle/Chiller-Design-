@@ -6,3 +6,4 @@ __pycache__/
 .venv/
 apps/web/public/engine/
 apps/web/public/pyodide/
+*.egg-info/

@@ -277,22 +277,49 @@ def n_energy(m, up):
                  "maintenance_pct": econ["maintenance_pct_capex"], "design_load_kw": peak_kw_load}, traces)
 
 
-def n_controls_est(m, up):
-    topo = up["topology"]["data"]
-    counts = {"chiller": 10, "pump": 5, "tower_bank": 6, "valve": 2, "header": 2, "decoupler": 2, "load": 4}
-    pts = 12 + sum(counts.get(c["type"], 0) for c in topo["components"])
-    towers = [c for c in topo["components"] if c["type"] == "tower_bank"]
-    if towers:
-        pts += 6 * (up["chillers"]["data"]["n_total"] - 1)
-    return _out({"points": pts, "basis": "Concept estimate: 10 per chiller, 5 per pump, 6 per tower cell, "
-                 "2 per header/valve, 12 plant-level; the Phase 5 points list replaces it"})
+def n_instruments(m, up):
+    """Field devices and equipment control interfaces (control schematic, points list, controls BOQ)."""
+    from .controls import instruments
+
+    ch = up["chillers"]["data"]
+    dev = instruments.build(m["plant"], up["topology"]["data"], ch["n_duty"], ch["n_total"])
+    return _out({"devices": dev, "summary": instruments.summary(dev)})
+
+
+def n_controls(m, up):
+    """BACnet points list, alarms, controller sizing and sequences of operation (Phase 5)."""
+    from .controls import points, sequences
+
+    dev = up["instruments"]["data"]["devices"]
+    ch = up["chillers"]["data"]
+    res = points.build(dev, m["plant"], m["controls"], ch["n_total"], m["brands"].get("bms", "generic_bacnet"))
+    data = {"chillers": ch, "flows": up["flows"]["data"], "pipes": up["pipes"]["data"], "topology": up["topology"]["data"]}
+    res["sequences"] = sequences.build(m, data, dev)
+    sm = res["summary"]
+    c = res["controllers"]
+    t = Trace("controls.points", "BMS points", sm["total"], "points",
+              "points = hardwired (AI + AO + BI + BO) + BACnet integration + software",
+              {"AI": (sm["hardwired"]["AI"], "-", "analog inputs"), "AO": (sm["hardwired"]["AO"], "-", "analog outputs"),
+               "BI": (sm["hardwired"]["BI"], "-", "binary inputs"), "BO": (sm["hardwired"]["BO"], "-", "binary outputs"),
+               "integration": (sm["integration"], "-", "read from chiller controllers and drives over BACnet"),
+               "software": (sm["software"], "-", "plant controller setpoints and calculated values")},
+              "Points list from the field-device list (Controls tab)")
+    t2 = Trace("controls.controllers", "Plant controllers and I/O modules", c["controllers"] + c["modules"], "no",
+               "smallest controller + module count with installed I/O >= hardwired I/O x (1 + spare)",
+               {"UI": (c["required"]["UI"], "-", "universal inputs needed incl. spare"),
+                "AO": (c["required"]["AO"], "-", "analog outputs needed incl. spare"),
+                "BO": (c["required"]["BO"], "-", "binary outputs needed incl. spare"),
+                "spare": (c["spare_pct"], "%", "spare capacity")},
+               "GENERIC_SAMPLE controller I/O; replace with the BMS brand's product data", sample_data=True,
+               notes=f"{c['controllers']} controller(s) + {c['modules']} module(s)")
+    return _out(res, [t, t2])
 
 
 def n_boq(m, up):
     ctx = {"plant": m["plant"], "piping": m["piping"], "chillers": up["chillers"]["data"],
            "pumps": up["pumps"]["data"], "tower": up["tower"]["data"], "topology": up["topology"]["data"],
            "pipes": up["pipes"]["data"], "aux": up["aux"]["data"], "energy": up["energy"]["data"],
-           "controls_estimate": up["controls_est"]["data"]}
+           "controls": up["controls"]["data"], "instruments": up["instruments"]["data"]}
     b = build_boq(ctx, m["costs"], m["brands"])
     warns = []
     if b["placeholder_rates"]:
@@ -333,9 +360,11 @@ NODES = [
     Node("energy", n_energy, ["project.tariff", "project.economics", "project.currency", "project.location",
                               "controls", "simulation", "loads", "plant"],
          ["chillers", "loads", "pumps", "tower", "fluids", "flows", "topology"]),
-    Node("controls_est", n_controls_est, ["brands.bms"], ["topology", "chillers"]),
+    Node("instruments", n_instruments, ["brands.bms"], ["topology", "chillers"]),
+    Node("controls", n_controls, ["controls", "hydronics", "brands.bms", "plant"],
+         ["instruments", "chillers", "flows", "pipes", "topology"]),
     Node("boq", n_boq, ["costs", "brands", "piping.material"],
-         ["chillers", "pumps", "tower", "topology", "pipes", "aux", "energy", "controls_est"]),
+         ["chillers", "pumps", "tower", "topology", "pipes", "aux", "energy", "controls", "instruments"]),
     Node("lcc", n_lcc, ["project.economics", "project.currency"], ["boq", "energy"]),
 ]
 

@@ -31,7 +31,9 @@ class RevReq(BaseModel):
 
 RPC_ALLOWED = {"info", "sample", "open_project", "patch", "options", "compare_brands", "save_revision", "compare",
                "import_library", "add_brand", "boq_xlsx_b64", "simulate", "cfd_import", "cfd_clear", "weather_import",
-               "sim_presets", "sim_compare", "verify", "calc_notes", "annual_csv"}
+               "sim_presets", "sim_compare", "verify", "calc_notes", "annual_csv",
+               "drawings_index", "drawing_svg", "drawings_pdf_b64", "drawing_dxf", "drawings_dxf_zip_b64", "model_ifc",
+               "open_sample", "export_project", "controls_doc", "points_csv"}
 
 
 class RpcReq(BaseModel):
@@ -59,8 +61,9 @@ def info():
 
 @app.post("/api/projects")
 def open_project(req: OpenReq):
-    model = api.sample(req.sample) if req.sample else req.model
-    return api.open_project(model)
+    if req.sample:
+        return api.open_sample(req.sample)
+    return api.open_project(req.model)
 
 
 def _sid(sid: str):
@@ -101,3 +104,24 @@ def boq_xlsx(sid: str):
     return Response(base64.b64decode(api.boq_xlsx_b64(sid)),
                     media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     headers={"Content-Disposition": "attachment; filename=boq.xlsx"})
+
+
+@app.get("/api/projects/{sid}/drawings.pdf")
+def drawings_pdf(sid: str):
+    _sid(sid)
+    return Response(base64.b64decode(api.drawings_pdf_b64(sid)), media_type="application/pdf",
+                    headers={"Content-Disposition": "attachment; filename=drawings.pdf"})
+
+
+@app.get("/api/projects/{sid}/drawings/{code}.dxf")
+def drawing_dxf(sid: str, code: str):
+    _sid(sid)
+    return Response(api.drawing_dxf(sid, code), media_type="application/dxf",
+                    headers={"Content-Disposition": f"attachment; filename={code}.dxf"})
+
+
+@app.get("/api/projects/{sid}/model.ifc")
+def model_ifc(sid: str):
+    _sid(sid)
+    return Response(api.model_ifc(sid), media_type="application/x-step",
+                    headers={"Content-Disposition": "attachment; filename=model.ifc"})

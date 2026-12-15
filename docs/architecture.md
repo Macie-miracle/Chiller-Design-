@@ -13,8 +13,12 @@ fluids ─┐
 loads ── chillers ── flows ── topology ── pipes ── hydraulics ── pumps ─┐
                           └── tower ───────────────────────── aux ──────┤
                                                     energy ── boq ── lcc
-                                               controls_est ─┘
+                                                   controls ─┘
+topology ── instruments ── controls   (field devices -> points list, alarms, controllers, sequences)
 ```
+
+Drawings are built on demand from the same results (`chillerdesign/drawings/`, see [drawings.md](drawings.md)); the
+drawing settings (`model.drawings`) are read only by the drawings, so editing the title block recomputes nothing.
 
 - Each node declares the model paths it reads and the nodes it depends on.
 - A patch (`{"path": "plant.n_duty", "value": 4}`) marks only the nodes that read that path, then recomputes them in
@@ -36,4 +40,6 @@ The engine is pure Python (CoolProp is used when installed). The same code runs:
 ## Change log and revisions
 
 `session.py` records every patch with old/new values and the BOQ total before and after. Named revisions freeze the
-inputs and BOQ; `compare()` returns the input differences and a line-by-line quantity and cost difference.
+inputs, the BOQ, key results and the equipment list; `compare()` returns the input changes grouped by tab, key result
+deltas, equipment added/removed/changed and the BOQ difference by section and line. `export()` / `from_file()` save and
+open a project file with the model, revisions and change log (see [controls.md](controls.md#revisions)).

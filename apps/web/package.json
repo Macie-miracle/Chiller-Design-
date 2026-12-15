@@ -1,7 +1,7 @@
 {
   "name": "chillerdesign-web",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
     "bundle-engine": "node scripts/bundle-engine.mjs",
