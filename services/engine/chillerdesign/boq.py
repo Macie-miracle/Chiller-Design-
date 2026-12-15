@@ -134,6 +134,11 @@ def build(ctx: dict, costs: dict, brands: dict) -> dict:
         s, i, src = rb.get("control_valve_each", dn)
         lines.append(_line("valves", f"control_valve_each:{dn}", f"Bypass control valve CV-BYP, DN{dn}, "
                            f"Kv {ctx['aux']['bypass_valve']['kv']:.0f}", "no", 1, s, i, src, "minimum-flow bypass"))
+    if plant["cooling"] == "water" and any(d["tag"] == "CV-TBYP" for d in ctx["instruments"]["devices"]):
+        dn = ctx["pipes"]["P-CWS-MAIN"]["dn"]
+        s, i, src = rb.get("control_valve_each", dn)
+        lines.append(_line("valves", f"control_valve_each:{dn}", f"Tower bypass control valve CV-TBYP, DN{dn}", "no", 1,
+                           s, i, src, "holds the minimum condenser water temperature (Controls tab)"))
     ahu_valves = defaultdict(int)
     for c in ctx["topology"]["components"]:
         if c["type"] == "ahu":
@@ -167,14 +172,16 @@ def build(ctx: dict, costs: dict, brands: dict) -> dict:
         lines.append(_line("ancillaries", "water_treatment_lot", "Condenser water treatment and blowdown control", "lot",
                            1, s, i, src, ""))
 
-    # 10 Controls (concept estimate until the Phase 5 points list)
-    pts = ctx["controls_estimate"]["points"]
-    s, i, src = rb.get("bms_point")
-    lines.append(_line("controls", "bms_point", f"BMS points ({brands.get('bms', 'generic_bacnet')}), concept estimate",
-                       "point", pts, s, i, src, ctx["controls_estimate"]["basis"]))
-    s, i, src = rb.get("bms_controller_each")
-    lines.append(_line("controls", "bms_controller_each", "Plant controller (64 points each)", "no",
-                       math.ceil(pts / 64), s, i, src, "points / 64"))
+    # 10 Controls: from the points list and field devices (Controls tab)
+    from .controls.points import boq_items
+
+    for key, desc, unit, qty, basis in boq_items(ctx["controls"], ctx["instruments"]["devices"], ch["n_total"]):
+        if qty <= 0:
+            continue
+        s, i, src = rb.get(key)
+        if key == "bms_controller_each":
+            desc += f" ({brands.get('bms', 'generic_bacnet').replace('_', ' ')})"
+        lines.append(_line("controls", key, desc, unit, qty, s, i, src, basis))
 
     # 11 Electrical
     s, i, src = rb.get("electrical_per_kw_connected")

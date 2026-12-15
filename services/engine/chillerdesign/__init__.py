@@ -4,4 +4,4 @@ Every calculation returns a traceable result (formula, inputs, reference).
 All quantities are SI internally; unit conversion happens only for display.
 """
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"

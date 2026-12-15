@@ -71,4 +71,8 @@ export const engine = {
   drawingDxf: (sid: string, code: string) => call<string>("drawing_dxf", sid, code),
   drawingsDxfZip: (sid: string) => call<string>("drawings_dxf_zip_b64", sid),
   modelIfc: (sid: string) => call<string>("model_ifc", sid),
+  openSample: (name: string) => call<State>("open_sample", name),
+  exportProject: (sid: string) => call<any>("export_project", sid),
+  controlsDoc: (sid: string, fmt = "html") => call<string>("controls_doc", sid, fmt),
+  pointsCsv: (sid: string) => call<string>("points_csv", sid),
 };

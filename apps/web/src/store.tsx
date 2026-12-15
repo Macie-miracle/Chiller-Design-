@@ -64,6 +64,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem("chillerdesign.model", JSON.stringify(s.model));
     } catch { /* storage full or disabled */ }
+    if (s.revisions?.length) {  // keep revisions across reloads: store the whole project file
+      engine.exportProject(s.session).then((p) => {
+        try { localStorage.setItem("chillerdesign.model", JSON.stringify(p)); } catch { /* storage full */ }
+      }).catch(() => undefined);
+    }
   };
 
   const refreshInfo = useCallback(async () => setInfo(await engine.info()), []);
@@ -74,7 +79,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setBusy(false);
   }, []);
 
-  const loadSample = useCallback(async (name: string) => load(await engine.sample(name)), [load]);
+  const loadSample = useCallback(async (name: string) => {
+    setBusy(true);
+    try { accept(await engine.openSample(name)); } catch (e) { setError(String((e as Error).message)); }
+    setBusy(false);
+  }, []);
 
   const flush = useCallback(async (note = "") => {
     const patches = queue.current;
