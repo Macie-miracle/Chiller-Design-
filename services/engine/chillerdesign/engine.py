@@ -277,6 +277,15 @@ def n_energy(m, up):
                  "maintenance_pct": econ["maintenance_pct_capex"], "design_load_kw": peak_kw_load}, traces)
 
 
+def n_instruments(m, up):
+    """Field devices and equipment control interfaces (control schematic, points list, controls BOQ)."""
+    from .controls import instruments
+
+    ch = up["chillers"]["data"]
+    dev = instruments.build(m["plant"], up["topology"]["data"], ch["n_duty"], ch["n_total"])
+    return _out({"devices": dev, "summary": instruments.summary(dev)})
+
+
 def n_controls_est(m, up):
     topo = up["topology"]["data"]
     counts = {"chiller": 10, "pump": 5, "tower_bank": 6, "valve": 2, "header": 2, "decoupler": 2, "load": 4}
@@ -333,6 +342,7 @@ NODES = [
     Node("energy", n_energy, ["project.tariff", "project.economics", "project.currency", "project.location",
                               "controls", "simulation", "loads", "plant"],
          ["chillers", "loads", "pumps", "tower", "fluids", "flows", "topology"]),
+    Node("instruments", n_instruments, ["brands.bms"], ["topology", "chillers"]),
     Node("controls_est", n_controls_est, ["brands.bms"], ["topology", "chillers"]),
     Node("boq", n_boq, ["costs", "brands", "piping.material"],
          ["chillers", "pumps", "tower", "topology", "pipes", "aux", "energy", "controls_est"]),

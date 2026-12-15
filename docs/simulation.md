@@ -82,4 +82,4 @@ their BOQ lines, makes the condenser follow the outdoor dry-bulb, and changes th
 - The dynamic model is reduced-order (well-mixed volumes); use it for control-sequence checks, not detailed transients.
 - The refrigerant cycle is an idealised single-stage cycle; the plant simulation keeps using the chiller data.
 - CFD is not solved in the app; only validated results from an external solver are shown or used.
-- The 3D plant-room layout arrives with the drawings in Phase 4 and will reuse the same equipment IDs.
+- The plant-room layout and its IFC model (Phase 4, [drawings.md](drawings.md)) reuse the same equipment IDs.

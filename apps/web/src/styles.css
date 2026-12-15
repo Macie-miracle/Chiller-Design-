@@ -176,3 +176,13 @@ tr.stage_up td, tr.start td { font-weight: 600; }
   .canvas { min-height: 520px; }
   .palette { max-width: 100%; }
 }
+
+/* Phase 4: drawings */
+.sheet-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 8px 0; }
+.sheet-list button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 6px 8px; }
+.sheet-list button span { font-size: 11px; color: var(--muted); }
+.sheet-list button.on { border-color: var(--accent); background: var(--accent-soft); }
+.drawing-view { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.drawing-view img { display: block; max-width: none; }
+.layer-list { columns: 2; padding-left: 16px; margin: 4px 0; }
+.layer-list li { break-inside: avoid; margin-bottom: 2px; }

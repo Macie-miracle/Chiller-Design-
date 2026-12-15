@@ -81,7 +81,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     queue.current = [];
     if (!patches.length || !sid.current) return;
     // results of earlier runs no longer describe the design: clear them so nothing stale is shown
-    if (patches.some((p) => !/^(layout|meta)\./.test(p.path))) setRuns({});
+    if (patches.some((p) => !/^(layout|meta|drawings)\./.test(p.path))) setRuns({});
     setBusy(true);
     try { accept(await engine.patch(sid.current, patches, note)); } catch (e) { setError(String((e as Error).message)); }
     setBusy(false);

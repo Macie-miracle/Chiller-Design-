@@ -48,7 +48,7 @@ class Session:
                 set_path(self.model, e["path"], e["old"])
             self.result = collect(self.graph.run(self.model, paths), self.model)
             raise
-        if all(p.startswith("layout.") for p in paths):  # canvas moves are not design changes
+        if all(p.startswith(("layout.", "drawings.")) for p in paths):  # canvas moves and title-block text are not design changes
             return self.state(changed_keys=[])
         after = self._value_map()
         changed = sorted(k for k in set(before_vals) | set(after) if before_vals.get(k) != after.get(k))

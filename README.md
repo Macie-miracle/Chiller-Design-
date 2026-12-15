@@ -16,9 +16,23 @@ sequences) are all generated from the same model and update automatically when a
 | --- | --- | --- |
 | 1 | Architecture, data model, dependency graph | Done ([plan](docs/architecture.md)) |
 | 2 | MVP: Brand tab, plant configurator, calculations, live BOQ | Done |
-| 3 | Simulation (design point, hydraulic network, annual, dynamic, refrigerant cycle, CFD import), calculation notes | **This release** |
-| 4 | CAD drawings (DXF/PDF/IFC), printing with title blocks | Planned |
+| 3 | Simulation (design point, hydraulic network, annual, dynamic, refrigerant cycle, CFD import), calculation notes | Done |
+| 4 | Drawings: flow schematic, plant room plan, riser, control schematic, schedules; PDF/DXF/SVG/IFC export with title blocks | **This release** |
 | 5 | Controls (Guideline 36 sequences, BACnet points), revision comparison UI | Planned |
+
+### What Phase 4 adds
+
+- **Drawings tab** with five sheets generated from the live model: M-001 flow schematic, M-101 plant room plan (to a
+  standard scale), M-201 riser diagram, M-301 control schematic with tagged field devices, M-401 equipment schedules.
+  Change the design and every sheet follows. See [docs/drawings.md](docs/drawings.md).
+- **Exports**: PDF set at true paper size (A0-A4), DXF R12 per sheet or zipped (ISO 13567-style layers), SVG, and an
+  **IFC4 model** of the plant room and roof (typed equipment with property sets, validated with IfcOpenShell).
+- **Title block** with company, project number, drawn/checked/approved, status, sheet numbering prefix, and a
+  revision table printed from the saved revisions.
+- **Field-device list** (`controls/instruments.py`): temperature, flow and DP transmitters, flow switches, motorised
+  and control valves, drives and chiller interfaces, with their I/O. The control schematic uses it now; the Phase 5
+  points list will build on the same tags.
+- All pure Python with no new runtime dependencies, so it runs in the browser demo as well as on the server.
 
 ### What Phase 3 adds
 
@@ -65,7 +79,7 @@ sequences) are all generated from the same model and update automatically when a
 # Engine + API
 cd services/engine
 pip install -e ".[dev,server]"
-pytest -q                                # 73 tests: hand calculations, reference plant, scenarios
+pytest -q                                # 95 tests: hand calculations, reference plant, scenarios, drawings
 uvicorn chillerdesign.server:app --reload  # http://localhost:8000/docs
 
 # Web app (in-browser engine)
@@ -89,6 +103,8 @@ services/engine/          Python engine (pure Python; CoolProp optional) + FastA
   chillerdesign/options.py    option generator and ranking
   chillerdesign/sim/          equipment models, hydraulic network, annual/dynamic runs, refrigerant, CFD, verification
   chillerdesign/calcnotes.py  calculation notes (HTML / Word)
+  chillerdesign/drawings/     sheets, plant room arrangement, SVG / PDF / DXF / IFC writers
+  chillerdesign/controls/     field devices (and, in Phase 5, points list and sequences)
   chillerdesign/data/         GENERIC_SAMPLE library, placeholder rates, sample projects
 libraries/schema/         catalog import format
 docs/                     architecture and formula references

@@ -107,6 +107,10 @@ def default_model() -> dict:
             "cfd": {"case": None, "result": None},
         },
         "layout": {"positions": {}},
+        # Phase 4: drawing settings (title block, sheet size, numbering). Read by the drawings only.
+        "drawings": {"sheet_size": "A1", "company": "", "project_number": "", "drawn_by": "", "checked_by": "",
+                     "approved_by": "", "prefix": "", "status": "PRELIMINARY - NOT FOR CONSTRUCTION",
+                     "floor_height_m": 4.0, "sheets": None},
     }
 
 

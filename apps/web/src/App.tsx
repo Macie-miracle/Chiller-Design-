@@ -11,6 +11,7 @@ import { CalcsTab } from "./tabs/CalcsTab";
 import { LoadsTab } from "./tabs/LoadsTab";
 import { PlantTab } from "./tabs/PlantTab";
 import { ControlsTab } from "./tabs/ControlsTab";
+import { DrawingsTab } from "./tabs/DrawingsTab";
 import { NotesTab } from "./tabs/NotesTab";
 import { SimTab } from "./tabs/SimTab";
 import { money } from "./units";
@@ -19,7 +20,7 @@ const TABS = [
   ["brand", "Brand"], ["project", "Project"], ["loads", "Loads"], ["plant", "Plant"], ["calcs", "Calculations"],
   ["sim", "Simulation"], ["controls", "Controls"], ["drawings", "Drawings"], ["notes", "Calc Notes"], ["boq", "BOQ"],
 ] as const;
-const LATER: Record<string, string> = { drawings: "Phase 4" };
+const LATER: Record<string, string> = {};
 
 export default function App() {
   const { state, busy, error, ms, expert, setExpert, update, load, loadSample, info } = useApp();
@@ -41,7 +42,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <div className="brand-mark"><b>ChillerDesign</b> <span className="muted small">v{info?.version} · Phase 3 · simulation</span></div>
+        <div className="brand-mark"><b>ChillerDesign</b> <span className="muted small">v{info?.version} · Phase 4 · drawings</span></div>
         <input type="text" className="proj-name" defaultValue={state.model.meta.name} key={state.model.meta.name}
           onBlur={(e) => e.target.value !== state.model.meta.name && update("meta.name", e.target.value)} aria-label="Project name" />
         <div className="top-tools">
@@ -99,7 +100,7 @@ export default function App() {
       </div>
       {error && <div className="note error">{error}</div>}
 
-      <main className={`main ${tab === "sim" || tab === "notes" ? "wide-panel" : ""}`}>
+      <main className={`main ${tab === "sim" || tab === "notes" || tab === "drawings" ? "wide-panel" : ""}`}>
         <section className="panel">
           <nav className="tabs" role="tablist">
             {TABS.map(([id, label]) => (
@@ -118,6 +119,7 @@ export default function App() {
             {tab === "sim" && <SimTab />}
             {tab === "controls" && <ControlsTab />}
             {tab === "notes" && <NotesTab />}
+            {tab === "drawings" && <DrawingsTab />}
             {LATER[tab] && (
               <div className="card"><h3>{TABS.find((t) => t[0] === tab)?.[1]}</h3>
                 <p>This tab arrives in {LATER[tab]}: 2D drawings and the 3D plant-room layout will use the same equipment IDs and

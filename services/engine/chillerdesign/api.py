@@ -250,3 +250,70 @@ def annual_csv(sid: str) -> str:
                      f"{r['chiller_kw']:.2f},{r['chw_pump_kw']:.2f},{r['cw_pump_kw']:.2f},{r['fan_kw']:.2f},{pk:.2f},"
                      f"{dbs[i]:.2f},{wbs[i]:.2f},{tcw},{cop:.3f}")
     return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 4: drawings
+# ---------------------------------------------------------------------------------------------
+
+def _sheets(sid: str, only: list[str] | None = None):
+    from .drawings import sheets
+
+    s = SESSIONS[sid]
+    revs = [{k: r[k] for k in ("label", "at", "description", "boq_total")} for r in s.revisions]
+    return sheets.build_all(s.model, s.result["data"], revs, __version__, only=only,
+                            devices=s.result["data"]["instruments"]["devices"])
+
+
+def drawings_index(sid: str) -> dict:
+    """Sheet list, sizes and the plant-room arrangement summary."""
+    from .drawings import plantroom, sheets
+    from .drawings.canvas import LAYERS, SHEETS
+
+    s = SESSIONS[sid]
+    lay = plantroom.layout(s.model, s.result["data"])
+    return _jsonable({"sheets": sheets.index(s.model, s.result["data"]), "sizes": list(SHEETS),
+                      "room": lay["room"], "roof": [i["tag"] for i in lay["roof"]],
+                      "layers": [{"name": k, "desc": v["desc"]} for k, v in LAYERS.items()]})
+
+
+def drawing_svg(sid: str, code: str) -> dict:
+    from .drawings.svg import sheet_svg
+
+    sh = _sheets(sid, [code])[0]
+    return {"number": sh.number, "title": sh.title, "scale": sh.scale, "size": sh.size, "svg": sheet_svg(sh),
+            "notes": sh.notes}
+
+
+def drawings_pdf_b64(sid: str, codes: list[str] | None = None) -> str:
+    from .drawings.pdf import document
+
+    s = SESSIONS[sid]
+    return base64.b64encode(document(_sheets(sid, codes or None), s.model["meta"]["name"] + " drawings",
+                                     (s.model.get("drawings") or {}).get("company") or "")).decode()
+
+
+def drawing_dxf(sid: str, code: str) -> str:
+    from .drawings.dxf import sheet_dxf
+
+    return sheet_dxf(_sheets(sid, [code])[0])
+
+
+def drawings_dxf_zip_b64(sid: str) -> str:
+    import io
+    import zipfile
+
+    from .drawings.dxf import sheet_dxf
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for sh in _sheets(sid):
+            z.writestr(f"{sh.number}.dxf", sheet_dxf(sh))
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def model_ifc(sid: str) -> str:
+    from .drawings.ifc import model_ifc as build
+
+    s = SESSIONS[sid]
+    return build(s.model, s.result["data"], __version__)
