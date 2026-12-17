@@ -24,6 +24,14 @@ from .. import library
 from .equipment import chiller_point, tower_point
 
 
+def cfd_result_current(model: dict, data: dict) -> bool:
+    """A stored CFD result applies only while it matches the case built from the current design."""
+    from .cfd import case
+
+    res = (model["simulation"].get("cfd") or {}).get("result") or {}
+    return bool(res.get("valid")) and res.get("case_id") == case(model, data).get("case_id")
+
+
 def context(model: dict, data: dict) -> dict:
     """Constants for repeated operating-point solves (built once per run)."""
     plant = model["plant"]
@@ -50,7 +58,7 @@ def context(model: dict, data: dict) -> dict:
     cfd = sim.get("cfd") or {}
     rise = 0.0
     res = cfd.get("result") or {}
-    if res.get("valid"):
+    if res.get("valid") and cfd_result_current(model, data):
         rise = float(res.get("inlet_temp_rise_k") or 0.0)
     includes = item.get("power_includes", ["compressor"])
     return {

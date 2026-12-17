@@ -470,7 +470,15 @@ function Cfd() {
           } catch (err) { setErrs([`Could not read the file: ${(err as Error).message}`]); }
         }} /></span></label>
       {errs.length > 0 && <div className="note error">Result rejected:<ul>{errs.map((x) => <li key={x}>{x}</li>)}</ul></div>}
-      {stored?.valid ? (
+      {stored?.valid && !c && <p className="small muted">A validated CFD result is stored. Build the case to check that it still
+        matches the current design before it is shown.</p>}
+      {stored?.valid && c && c.case_id !== stored.case_id && (
+        <div className="note warn">The stored CFD result was solved for an earlier version of the design (case {stored.case_id},
+          current case {c.case_id ?? "none"}). It is not shown or used. Export the case again and re-run the solver.
+          <div><button className="small" onClick={async () => acceptState(await engine.cfdClear(sessionId.current))}>Remove result</button></div>
+        </div>
+      )}
+      {stored?.valid && c?.case_id === stored.case_id ? (
         <>
           <h4>Imported result (validated)</h4>
           <KV rows={[["Solver", `${stored.solver} ${stored.solver_version}, ${fmt(stored.mesh_cells, 0)} cells, residual ${stored.final_residual}`],
@@ -479,7 +487,7 @@ function Cfd() {
           <table className="grid small"><tbody>{stored.units.map((u: any) => <tr key={u.id}><td>{u.id}</td><td>+{fmt(u.inlet_temp_rise_k, 2)} K</td></tr>)}</tbody></table>
           <button className="small" onClick={async () => acceptState(await engine.cfdClear(sessionId.current))}>Remove result</button>
         </>
-      ) : <p className="small muted">No CFD result imported, so no CFD values are shown or used.</p>}
+      ) : !stored?.valid && <p className="small muted">No CFD result imported, so no CFD values are shown or used.</p>}
     </Section>
   );
 }
