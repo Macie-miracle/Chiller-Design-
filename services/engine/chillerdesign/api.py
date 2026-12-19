@@ -247,8 +247,34 @@ def calc_notes(sid: str, fmt: str = "html") -> str:
     ver = s.verification
     if ver and ver.get("current_model"):
         ver = dict(ver, reference=ver["current_model"])
+    if fmt in MATH_FORMATS:
+        return math_notes(sid, fmt)
     doc = calcnotes.build(s.model, s.result, s.runs, ver)
     return calcnotes.word(doc) if fmt == "doc" else doc
+
+
+MATH_FORMATS = ("mathcad_html", "matlab_html", "mathcad_text", "m", "xmcd")
+
+
+def math_notes(sid: str, fmt: str) -> str:
+    """Calculation notes in Mathcad or MATLAB style: previews, copy text, a .m script or an .xmcd worksheet."""
+    import datetime as _dt
+
+    from . import __version__, mathnotes
+    from .sim import runs as R
+
+    s = SESSIONS[sid]
+    rec = s.runs.get("design_point") if s.runs else None
+    op = (rec or R.design_point(s.model, s.result["data"]))["results"]["operating_point"]
+    sh = mathnotes.build(s.model, s.result, op)
+    header = {"version": __version__, "date": _dt.date.today().isoformat(), "hash": R.model_hash(s.model)}
+    if fmt == "m":
+        return mathnotes.matlab(sh, header)
+    if fmt == "xmcd":
+        return mathnotes.xmcd(sh, header)
+    if fmt == "mathcad_text":
+        return mathnotes.mathcad_text(sh)
+    return mathnotes.html_preview(sh, "matlab" if fmt == "matlab_html" else "mathcad")
 
 
 def annual_csv(sid: str) -> str:
