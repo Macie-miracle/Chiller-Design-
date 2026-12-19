@@ -11,7 +11,7 @@ import math
 
 from . import MODEL_VERSION
 from . import airside, profiles
-from .plant import context, operate
+from .plant import cfd_result_current, context, operate
 from ..units import KW_PER_TR
 
 UNITS = {"power": "kW", "energy": "kWh", "temperature": "degC", "flow": "m3/s (shown as L/s)", "pressure": "Pa",
@@ -60,8 +60,7 @@ def assumptions(model: dict, data: dict) -> list[str]:
                  f"(minimum {c.get('min_ecwt_c', 15.5)} degC). Constant-speed CW pump per running chiller.")
     else:
         a.append("Air-cooled condensers take outdoor dry-bulb air"
-                 + (" plus the imported CFD recirculation rise." if (s.get("cfd") or {}).get("result", {}) and
-                    (s["cfd"]["result"] or {}).get("valid") else "."))
+                 + (" plus the imported CFD recirculation rise." if cfd_result_current(model, data) else "."))
     if s.get("auxiliary_override_kw") is not None:
         a.append(f"Pumps, fans and other auxiliaries replaced by a fixed {s['auxiliary_override_kw']} kW (reference test).")
     elif s.get("auxiliaries_kw"):

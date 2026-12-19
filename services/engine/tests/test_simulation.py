@@ -325,3 +325,36 @@ def test_api_simulate_all_modes_and_calc_notes():
     assert api.calc_notes(sid, "doc").startswith("<!DOCTYPE html><html xmlns:o=")
     with pytest.raises(ValueError):
         api.simulate(sid, "nonsense")
+
+
+def test_calc_notes_inputs_are_readable_tables():
+    from chillerdesign import api
+
+    sid = api.open_sample("reference")["session"]
+    api.verify(sid)
+    h = api.calc_notes(sid)
+    assert "&#x27;value&#x27;" not in h and "{'value'" not in h  # inputs print as value / unit / source columns
+    assert "<td>(CHWS + CHWR) / 2</td>" in h
+    assert "Reference plant acceptance" in h and "FAIL" not in h
+
+
+def test_cfd_result_used_only_while_case_matches_design():
+    from chillerdesign import api
+    from chillerdesign.sim.plant import cfd_result_current, context
+
+    sid = api.open_sample("reference")["session"]
+    c = api.simulate(sid, "cfd", {})["results"]["case"]
+    ex = dict(c["result_example"], units=[{"id": u["id"], "inlet_temp_rise_k": 1.5} for u in c["result_example"]["units"]])
+    assert api.cfd_import(sid, ex)["validation"]["valid"]
+    s = api.SESSIONS[sid]
+    assert cfd_result_current(s.model, s.result["data"])
+    assert context(s.model, s.result["data"])["recirc_rise_k"] == 1.5
+    api.simulate(sid, "cfd", {})
+    assert "Imported result (validated)" in api.calc_notes(sid)
+    api.patch(sid, [{"path": "project.location.design_db_c", "value": 38}])
+    s = api.SESSIONS[sid]
+    assert not cfd_result_current(s.model, s.result["data"])
+    assert context(s.model, s.result["data"])["recirc_rise_k"] == 0.0
+    api.simulate(sid, "cfd", {})
+    h = api.calc_notes(sid)
+    assert "Imported result (validated)" not in h and "earlier version of the design" in h
