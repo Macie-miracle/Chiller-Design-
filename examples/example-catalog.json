@@ -1,0 +1,40 @@
+{
+ "manifest": {
+  "brand": "example_brand",
+  "brand_name": "Example Brand (fictional)",
+  "package_version": "1",
+  "units": "SI",
+  "source_type": "EXAMPLE",
+  "source_reference": "Fictional example showing the import format; not real product data",
+  "issue_date": "2026-12-13"
+ },
+ "chillers": [
+  {
+   "model_id": "EX-WC-CEN-1200",
+   "cooling": "water",
+   "compressor": "centrifugal",
+   "nominal_kw": 1200,
+   "part_load_kw_per_tr": {
+    "100": 0.6,
+    "75": 0.52,
+    "50": 0.46,
+    "25": 0.52
+   },
+   "evap_dp_kpa": 55,
+   "cond_dp_kpa": 60,
+   "min_evap_flow_pct": 40,
+   "dimensions_m": {
+    "L": 4.5,
+    "W": 1.8,
+    "H": 2.4
+   },
+   "operating_weight_kg": 8000,
+   "electrical": {
+    "voltage": 400,
+    "phase": 3,
+    "hz": 50
+   },
+   "ahri_cert": null
+  }
+ ]
+}
