@@ -63,6 +63,8 @@ sequences) are all generated from the same model and update automatically when a
   energy, operating hours, cost; **Adopt** applies a design alternative to the project (schedule, schematic and BOQ follow).
 - **Reference plant** (1,000 kW acceptance test) with automated verification in the app and in `pytest`.
 - **Calc Notes tab**: HTML / Word / print-to-PDF document with every formula, input, source and simulation run record.
+  Also in **Mathcad** (worksheet, export .xmcd) and **MATLAB** (script, export .m that reproduces the results and checks
+  them against the engine) styles, each with a Copy button. See [docs/calc-notes.md](docs/calc-notes.md).
 - Annual energy on the KPI bar now comes from the plant simulation (representative days) instead of the EFLH screening.
 
 ### What Phase 2 does
