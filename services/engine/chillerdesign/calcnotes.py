@@ -55,9 +55,17 @@ def table(head: list[str], rows: list[list], num_cols: set[int] | None = None) -
     return "".join(out)
 
 
+def _input_row(k, v) -> list:
+    """One input as [name, value, unit, source]; inputs are {value, unit, description} dicts or tuples."""
+    if isinstance(v, dict):
+        return [k, v.get("value"), v.get("unit", ""), v.get("source") or v.get("description", "")]
+    if isinstance(v, (list, tuple)):
+        return [k, v[0], v[1] if len(v) > 1 else "", v[2] if len(v) > 2 else ""]
+    return [k, v, "", ""]
+
+
 def _trace_block(t: dict) -> str:
-    rows = [[k, v[0] if isinstance(v, (list, tuple)) else v, v[1] if isinstance(v, (list, tuple)) else "",
-             v[2] if isinstance(v, (list, tuple)) and len(v) > 2 else ""] for k, v in (t.get("inputs") or {}).items()]
+    rows = [_input_row(k, v) for k, v in (t.get("inputs") or {}).items()]
     flag = " <span class='warn'>[GENERIC_SAMPLE data]</span>" if t.get("sample_data") else ""
     s = [f"<h3>{e(t['label'])}{flag}</h3>",
          f"<div class='f'>{e(t.get('formula'))}</div>"]
@@ -258,7 +266,32 @@ def _run_section(mode: str, rec: dict) -> str:
         else:
             h.append(f"<p class='muted'>Not available: {e(r.get('reason'))}</p>")
     elif mode == "cfd":
-        h.append(f"<pre>{e(r)}</pre>")
+        c = r.get("case") or {}
+        res = r.get("result") or {}
+        if not c.get("valid"):
+            h.append(f"<p class='muted'>No CFD case: {e(c.get('reason'))}</p>")
+        else:
+            bc = c["boundary_conditions"]["inlet"]
+            h.append(f"<div>{e(c['study'])}, case id {e(c['case_id'])}. Wind {bc['u_ref_m_s']} m/s at {bc['z_ref_m']} m "
+                     f"from {bc['direction_deg']} deg, ambient {bc['temperature_c']} degC DB / {bc['wet_bulb_c']} degC WB. "
+                     f"Mesh: base cell {c['mesh']['base_cell_m']} m, refinement {c['mesh']['refinement_near_units_m']} m, "
+                     f"target {c['mesh']['target_cells']:,} cells. Solver: {e(c['physics']['solver_hint'])}.</div>")
+            h.append(table(["Unit", "Kind", "x m", "L x W x H m", "Exhaust m3/s", "Exhaust degC", "Heat rejected kW"],
+                           [[u["id"], u["kind"].replace("_", " "), u["x_m"], f"{u['L_m']} x {u['W_m']} x {u['H_m']}",
+                             u["exhaust"]["flow_m3_s"], u["exhaust"]["temp_c"], u["q_rej_kw"]]
+                            for u in c["geometry"]["units"]], {2, 4, 5, 6}))
+        if res.get("valid") and res.get("case_id") == c.get("case_id"):
+            h.append(f"<div>Imported result (validated): {e(res['solver'])} {e(res['solver_version'])}, "
+                     f"{num(res['mesh_cells'])} cells, final residual {res['final_residual']}. Mean inlet temperature rise "
+                     f"{res['inlet_temp_rise_k']:.2f} K (max {res['max_rise_k']:.2f} K), applied to the "
+                     f"{e(res['applies_to'])}.</div>")
+            h.append(table(["Unit", "Inlet temperature rise K"],
+                           [[u["id"], float(u["inlet_temp_rise_k"])] for u in res["units"]], {1}))
+        elif res.get("valid"):
+            h.append("<p class='warn'>An imported CFD result exists for an earlier version of the design (different case id). "
+                     "It is not shown or used. Export the case again and re-run the solver.</p>")
+        else:
+            h.append("<p class='muted'>No CFD result imported, so no CFD values are used.</p>")
     if rec.get("warnings"):
         h.append("<b>Run warnings</b><ul>" + "".join(f"<li class='warn'>{e(w)}</li>" for w in rec["warnings"]) + "</ul>")
     return "".join(h)
